@@ -1,0 +1,153 @@
+/* Small Oxocarbon overrides; native focus and accent states are inherited. */
+.popup-menu-content, .quick-settings, .message-list, .datemenu-calendar-column {
+  background-color: #262626;
+}
+#overview { background-color: #161616; }
+/* Active quick settings: neutral tiles and accent icons; focus keeps its native ring. */
+.quick-toggle:checked {
+  background-color: #393939;
+  color: #ffffff;
+  box-shadow: none;
+}
+.quick-toggle:checked:hover { background-color: #484848; }
+.quick-toggle:checked .quick-toggle-icon {
+  color: st-mix(-st-accent-color, #ffffff, 60%);
+}
+.quick-toggle:checked:focus {
+  box-shadow: inset 0 0 0 2px st-mix(-st-accent-color, #ffffff, 60%);
+}
+.quick-toggle-has-menu .quick-toggle-menu-button:checked {
+  background-color: #393939;
+  color: st-mix(-st-accent-color, #ffffff, 60%);
+}
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
+  background-color: #484848;
+}
+
+/* Split controls must read as one pill. A bottom inset on just the left
+ * button draws an L-shaped edge; keep the active marker on the icon instead. */
+.quick-toggle, .quick-toggle-has-menu {
+  min-width: 15em;
+  max-width: 15em;
+}
+.quick-toggle-has-menu .quick-toggle {
+  min-width: auto;
+  max-width: auto;
+}
+.quick-toggle-has-menu .quick-toggle-menu-button,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked {
+  background-color: #393939;
+}
+.quick-toggle-has-menu .quick-toggle-separator,
+.quick-toggle-has-menu:checked .quick-toggle-separator {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.quick-toggle:checked:active,
+.quick-toggle:checked:active:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:active,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:active:hover {
+  background-color: #484848;
+  color: #ffffff;
+}
+/* Minimal popovers: separate content by space and surface, without rules. */
+.popup-menu-content, .candidate-popup-content {
+  border: none;
+}
+.message-list, .message-list:ltr, .message-list:rtl {
+  border: none;
+  border-left-width: 0;
+  border-right-width: 0;
+}
+.popup-separator-menu-item .popup-separator-menu-item-separator,
+.popup-sub-menu .popup-separator-menu-item .popup-separator-menu-item-separator,
+.quick-toggle-has-menu .quick-toggle-separator,
+.quick-toggle-has-menu:checked .quick-toggle-separator {
+  background-color: transparent;
+}
+
+/* Approved preferences — 2026-10-31: soft geometry, flat surfaces, 220ms. */
+.popup-menu-content, .candidate-popup-content, .quick-settings,
+.datemenu-popover, .switcher-list, .modal-dialog,
+.notification-banner, .message, #dash .dash-background {
+  box-shadow: none;
+}
+.popup-menu-content, .quick-settings, .datemenu-popover {
+  border-radius: 24px;
+}
+.message, .notification-banner, .switcher-list, .modal-dialog {
+  border-radius: 12px;
+}
+.button, .icon-button, .popup-menu-item, .quick-toggle,
+.quick-toggle-has-menu .quick-toggle-menu-button, .message-media-control {
+  transition-duration: 220ms;
+}
+/* Notification treatment is visually quiet. Keep app actions and delivery intact. */
+.notification-banner {
+  background-color: #262626;
+  border: none;
+}
+.message .message-header { color: #dde1e6; }
+.message .message-action-bin { background-color: transparent; }
+/* The existing native MPRIS card gets a larger real album cover. */
+.media-message .message-box .message-icon {
+  icon-size: 68px;
+  min-width: 68px;
+  min-height: 68px;
+  border-radius: 12px !important;
+}
+.media-message .message-icon.message-themed-icon { icon-size: 32px !important; }
+/* A compact OSD, with a thin continuous track and native semantic overdrive. */
+.osd-window {
+  border: none;
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 12px 16px;
+  spacing: 10px;
+}
+.osd-window StIcon { icon-size: 18px; }
+.osd-window .level {
+  min-width: 130px;
+  -barlevel-height: 4px;
+  -barlevel-background-color: #393939;
+  -barlevel-active-background-color: -st-accent-color;
+}
+
+/* ArcMenu: dark canvas, lighter search, 12px corners and 16px text. */
+.arcmenu-menu, .arcmenu-menu .arcmenu-search-entry {
+  font-size: 16px;
+}
+.arcmenu-menu .popup-menu-content {
+  background-color: #161616;
+  border-radius: 12px;
+  border: none;
+  box-shadow: none;
+}
+.arcmenu-menu .arcmenu-search-entry {
+  background-color: #262626;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  box-shadow: none !important;
+}
+.arcmenu-menu .arcmenu-search-entry:hover,
+.arcmenu-menu .arcmenu-search-entry:focus {
+  background-color: #303030;
+  border: none;
+  box-shadow: none !important;
+}
+.arcmenu-menu .popup-menu-item {
+  border-radius: 12px;
+  border: none;
+}
+.arcmenu-menu .popup-menu-item:hover,
+.arcmenu-menu .popup-menu-item:focus,
+.arcmenu-menu .popup-menu-item:selected,
+.arcmenu-menu .popup-menu-item.selected,
+.arcmenu-menu .popup-menu-item:checked {
+  background-color: #393939;
+  color: #ffffff;
+  box-shadow: none !important;
+}
+.arcmenu-menu .popup-menu-item:active {
+  background-color: #484848;
+}

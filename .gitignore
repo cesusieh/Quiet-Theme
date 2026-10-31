@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+preview/gtk4-*.png
+.preview-session/
+
+# Generated bundles and local application state
+dist/
+*.log
+.env
+.env.*
+!*.example

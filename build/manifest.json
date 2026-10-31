@@ -1,0 +1,6 @@
+{
+  "name": "Quiet Theme",
+  "version": "0.1.0",
+  "base": "GNOME Shell 50.6",
+  "preferences_sha256": "9d9bcb3cfee06fef44921b78d7fcae984bba22cc808b1eb9bdcce4fa00798b8a"
+}
