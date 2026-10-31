@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build against the locally installed GNOME Shell 50 resource, without Sass."""
 import json
-import hashlib
 from pathlib import Path
 import re
 import shutil
@@ -58,7 +57,7 @@ def main():
         for name in ('gtk.css', 'gtk-dark.css'):
             shutil.copyfile(ROOT/f'src/gtk{gtk_version}.css', folder/name)
     (OUT/'index.theme').write_text('[Desktop Entry]\nType=X-GNOME-Metatheme\nName=Quiet Theme\nComment=Quiet dark surfaces, native GNOME accents\n\n[X-GNOME-Metatheme]\nGtkTheme=Oxocarbon\nMetacityTheme=Adwaita\n')
-    (ROOT/'build/manifest.json').write_text(json.dumps({'name':'Quiet Theme','version':'0.1.0','base':version, 'preferences_sha256':hashlib.sha256((ROOT/'preferences/approved.json').read_bytes()).hexdigest() if (ROOT/'preferences/approved.json').exists() else None}, indent=2)+'\n')
+    (ROOT/'build/manifest.json').write_text(json.dumps({'name':'Quiet Theme','version':'0.1.0','base':version}, indent=2)+'\n')
     print(OUT)
 
 if __name__ == '__main__':

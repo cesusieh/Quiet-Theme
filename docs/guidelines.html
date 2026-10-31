@@ -8,7 +8,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @page{size:A4;margin:17mm 16mm 19mm}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}:root{color-scheme:light;font-size:10pt;line-height:1.55}body{background:#fff;color:#222}.page{padding:0;max-width:none}.masthead{margin-bottom:25px}.brandmark{border-color:#393939}.brand{color:#222}.edition{color:#555}.hero{margin:0 0 26px;max-width:none}.hero h1{font-size:32pt;color:#111}.hero p{font-size:12pt;color:#444}.hero .eyebrow{color:#555}.palette{margin-top:20px}.token span,.token strong{color:#444}.chip{height:33px;box-shadow:inset 0 0 0 1px #9994}.layout{display:block}.guide-nav{display:none}.document{max-width:none}.document>p:first-child{color:#555}.document h2{font-size:18pt;color:#111;margin-top:28px;break-after:avoid}.document h3{font-size:12pt;color:#111;break-after:avoid}.document p{margin-bottom:12px;orphans:3;widows:3}.document strong{color:#111}.document table{font-size:8pt;line-height:1.45;background:#f7f7f7;overflow:visible}.document th{color:#111;background:#e8e8e8;font-size:8pt}.document td{font-size:8pt}.document tbody tr:nth-child(even){background:#f0f0f0}.document tr{break-inside:avoid}.document code{background:#ededed;color:#222;font-size:8pt}.document pre{background:#f0f0f0;padding:14px;break-inside:avoid}.document pre code{font-size:9pt;color:#222}.guide-figure{break-inside:avoid;margin:18px 0}.guide-figure figcaption{font-size:8pt;color:#555}.guide-figure.figure-narrow img{max-width:62mm}.document img{max-height:145mm;object-fit:contain;break-inside:avoid}.document a{color:#174b80;text-decoration:none}.document img+p,.document p:has(>em:only-child){color:#555}.foot{margin-left:0;color:#555}.color-token i{box-shadow:inset 0 0 0 1px #7775}}
-</style></head><body><div class="page"><header class="masthead"><span class="brand"><span class="brandmark" aria-hidden="true"></span>QUIET THEME</span><span class="edition">Design guidelines · v1.1</span></header><div class="hero"><span class="eyebrow">A referência visual do projeto</span><h1>Quiet Theme para GNOME.</h1><p>Guia de design: superfícies, cor, forma e interação.</p><div class="palette"><div class="token"><div class="chip" style="--tone:#161616" aria-label="Canvas: #161616"></div><span><strong>Canvas</strong>#161616</span></div><div class="token"><div class="chip" style="--tone:#262626" aria-label="Surface: #262626"></div><span><strong>Surface</strong>#262626</span></div><div class="token"><div class="chip" style="--tone:#393939" aria-label="Raised: #393939"></div><span><strong>Raised</strong>#393939</span></div><div class="token"><div class="chip" style="--tone:#DDE1E6" aria-label="Secondary: #DDE1E6"></div><span><strong>Secondary</strong>#DDE1E6</span></div><div class="token"><div class="chip" style="--tone:#FFFFFF" aria-label="Primary: #FFFFFF"></div><span><strong>Primary</strong>#FFFFFF</span></div></div></div><div class="layout"><nav class="guide-nav" aria-label="Sumário do guia"><div class="nav-title">Neste documento</div><details open><summary>Sumário</summary><div class="toc">
+</style></head><body><div class="page"><header class="masthead"><span class="brand"><span class="brandmark" aria-hidden="true"></span>QUIET THEME</span><span class="edition">Design guidelines · v1.2</span></header><div class="hero"><span class="eyebrow">A referência visual do projeto</span><h1>Quiet Theme para GNOME.</h1><p>Guia de design: superfícies, cor, forma e interação.</p><div class="palette"><div class="token"><div class="chip" style="--tone:#161616" aria-label="Canvas: #161616"></div><span><strong>Canvas</strong>#161616</span></div><div class="token"><div class="chip" style="--tone:#262626" aria-label="Surface: #262626"></div><span><strong>Surface</strong>#262626</span></div><div class="token"><div class="chip" style="--tone:#393939" aria-label="Raised: #393939"></div><span><strong>Raised</strong>#393939</span></div><div class="token"><div class="chip" style="--tone:#DDE1E6" aria-label="Secondary: #DDE1E6"></div><span><strong>Secondary</strong>#DDE1E6</span></div><div class="token"><div class="chip" style="--tone:#FFFFFF" aria-label="Primary: #FFFFFF"></div><span><strong>Primary</strong>#FFFFFF</span></div></div></div><div class="layout"><nav class="guide-nav" aria-label="Sumário do guia"><div class="nav-title">Neste documento</div><details open><summary>Sumário</summary><div class="toc">
 <ul>
 <li><a href="#1-direcao-visual">1. Direção visual</a></li>
 <li><a href="#2-paleta-e-superficies">2. Paleta e superfícies</a></li>
@@ -23,7 +23,7 @@
 </ul>
 </div>
 </details><div class="nav-note">Direção aprovada em 31/10/2026.<br>Este guia registra as regras atuais do tema.</div></nav><main class="document">
-<p><strong>Versão do guia:</strong> 1.1 · <strong>Atualizado:</strong> 31 de outubro de 2026 · <strong>Estado:</strong> direção aprovada</p>
+<p><strong>Versão do guia:</strong> 1.2 · <strong>Atualizado:</strong> 31 de outubro de 2026 · <strong>Estado:</strong> direção aprovada</p>
 <p>Um desktop escuro, simples e legível. O conteúdo ocupa o primeiro plano; o tema organiza as superfícies e torna as interações claras.</p>
 <p>Este guia registra as decisões do projeto. Ele não é uma promessa de controle sobre a aparência ou o comportamento de todos os aplicativos.</p>
 <h2 id="1-direcao-visual">1. Direção visual</h2>
@@ -40,11 +40,11 @@
 <li>Transições suaves de referência em <strong>220 ms</strong>.</li>
 <li>Accent color e wallpaper existentes preservados.</li>
 </ul>
-<p>As respostas originais ficam em <span class="project-reference" title="Arquivo no projeto: ../preferences/approved.json">preferences/approved.json</span>. A decisão posterior de usar accent color direta no volume também faz parte deste guia.</p>
+<p>Este guia reúne todas as escolhas aprovadas e as correções posteriores. Não há arquivo separado de preferências nem formulário a consultar.</p>
 <h3 id="uso-deste-documento-por-agentes">Uso deste documento por agentes</h3>
 <p>Este Markdown é a referência textual para implementação. Não contém imagens; os exemplos visuais ficam no HTML de leitura.</p>
 <ul>
-<li>Priorizar as decisões atuais deste guia quando elas substituírem respostas históricas do formulário.</li>
+<li>Implementar as decisões atuais deste guia diretamente; não restaurar propostas antigas de painel flutuante ou pastas cinza.</li>
 <li>Alterar apenas a propriedade solicitada: raio não é padding, tamanho de ícone ou duração de animação.</li>
 <li>Preservar foco, ações, contraste, acessibilidade e preferências que não fazem parte da mudança.</li>
 <li>Conferir a alteração nos arquivos fonte, no tema gerado e na instalação ativa quando aplicável.</li>
@@ -392,7 +392,7 @@
 </tbody>
 </table>
 <p>O guia HTML reúne as regras atuais e ilustrações identificadas. Os esquemas não são capturas do GNOME nem comprovam a implementação de cada comportamento.</p>
-<h2 id="9-referencias-do-projeto">9. Referências do projeto</h2>
+<p>O helper reversível implementa as regras diretamente: desativa o tema próprio do ArcMenu, configura cantos de 12 px e sombras/bordas zeradas na extensão já ativa, seleciona Adwaita e instala os estilos gerados. Extensões ausentes são ignoradas. Preserva accent color, wallpaper, fontes, acessibilidade, sons e Não Perturbe. Os comandos <code>apply-preferences</code> e <code>restore-preferences</code> e o registro local de backup continuam compatíveis; esse estado de execução não é um documento de preferências do projeto. A restauração preserva edições posteriores do usuário.</p><h2 id="9-referencias-do-projeto">9. Referências do projeto</h2>
 <table>
 <thead>
 <tr>
@@ -413,10 +413,7 @@
 <td><span class="project-reference" title="Arquivo no projeto: guidelines.html">guidelines.html</span></td>
 <td>Guia ilustrado para leitura.</td>
 </tr>
-<tr>
-<td><span class="project-reference" title="Arquivo no projeto: ../preferences/approved.json">preferences/approved.json</span></td>
-<td>Respostas originais; decisões posteriores deste guia prevalecem.</td>
-</tr>
+
 <tr>
 <td><span class="project-reference" title="Arquivo no projeto: ../src/">src/</span></td>
 <td>Estilos do Shell, GTK e Steam.</td>
@@ -427,9 +424,9 @@
 </tr>
 </tbody>
 </table>
-<p>Quando surgir uma nova decisão visual, atualizar o guia e a implementação correspondente. Preservar as respostas originais.</p>
+<p>Quando surgir uma nova decisão visual, atualizar o guia e a implementação correspondente. Manter o Markdown em inglês e o HTML em português sincronizados com as decisões atuais.</p>
 <h3 id="regeneracao-dos-documentos-visuais">Regeneração dos documentos visuais</h3>
-<p>O Markdown é a fonte textual. As figuras são inseridas apenas na versão de leitura por <code>scripts/render-guide.py</code>, sem adicionar imagens a este arquivo.</p>
+<p>O Markdown em inglês é a referência textual. Manter as regras equivalentes nesta edição em português, editando o HTML diretamente. O script <code>scripts/render-guide.py</code> atualiza apenas as oito imagens incorporadas e preserva o texto em português.</p>
 <p>Execute os comandos a partir da raiz do repositório.</p>
 <pre><code class="language-bash">python3 scripts/render-guide-figures.py
 python3 scripts/preview-menu.py
@@ -437,7 +434,7 @@ python3 scripts/preview.py --output assets/approved-gtk4.png
 python3 scripts/render-guide.py
 </code></pre>
 <p>A saída de leitura é exclusivamente HTML; não gerar ou distribuir PDF. A fonte para agentes é este único arquivo <code>docs/guidelines.md</code>.</p>
-<p>As ferramentas de documentação usam as dependências opcionais Python Markdown e Playwright com Chromium. As capturas reais de GTK precisam de uma sessão gráfica acessível. Os esquemas em <code>assets/guide-figures.html</code> são desenhados em HTML/SVG e renderizados pelo navegador; não devem ser apresentados como capturas do desktop. Manter legendas que identifiquem o tipo de cada figura.</p>
+<p>As ferramentas de documentação usam as dependências opcionais Playwright com Chromium para renderizar os esquemas. As capturas reais de GTK precisam de uma sessão gráfica acessível. Os esquemas em <code>assets/guide-figures.html</code> são desenhados em HTML/SVG e renderizados pelo navegador; não devem ser apresentados como capturas do desktop. Manter legendas que identifiquem o tipo de cada figura.</p>
 <h2 id="10-revisao-antes-de-entregar">10. Revisão antes de entregar</h2>
 <ul>
 <li>[ ] O fundo principal continua em <code class="color-token"><i style="background:#161616" aria-hidden="true"></i>#161616</code>?</li>
@@ -452,4 +449,4 @@ python3 scripts/render-guide.py
 <li>[ ] GTK 3, GTK 4 e Flatpak foram verificados separadamente?</li>
 <li>[ ] Protótipos, mudanças aplicadas e limitações estão identificados corretamente?</li>
 <li>[ ] Instalação e restauração preservam as preferências anteriores e as edições posteriores?</li>
-</ul></main></div><footer class="foot">Quiet Theme para GNOME · guia 1.1 · 31/10/2026<br>Gerado a partir de guidelines.md. Documento independente, com seis esquemas visuais e duas capturas GTK incorporados.</footer></div></body></html>
+</ul></main></div><footer class="foot">Quiet Theme para GNOME · guia 1.2 · 31/10/2026<br>Edição em português, alinhada às regras de guidelines.md. Documento independente, com seis esquemas visuais e duas capturas GTK incorporados.</footer></div></body></html>

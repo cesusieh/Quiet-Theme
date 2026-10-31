@@ -1,87 +1,53 @@
-# Quiet Theme para GNOME — guia de design
+# Quiet Theme — Design Guidelines
 
-**Versão do guia:** 1.1 · **Atualizado:** 31 de outubro de 2026 · **Estado:** direção aprovada
+**Guide version:** 1.2 · **Updated:** October 31, 2026 · **Status:** approved direction
 
-Um desktop escuro, simples e legível. O conteúdo ocupa o primeiro plano; o tema organiza as superfícies e torna as interações claras.
+Quiet Theme creates a dark, simple and readable desktop. Content comes first; surfaces and interaction states provide structure. This document is the authoritative record of design decisions. The Portuguese illustrated edition is [guidelines.html](guidelines.html).
 
-Este guia registra as decisões do projeto. Ele não é uma promessa de controle sobre a aparência ou o comportamento de todos os aplicativos.
+## 1. Visual direction
 
-## 1. Direção visual
+Use a shared dark canvas, comfortable density, solid surfaces, soft corners and flat styling. Separate areas through fill, spacing and position. Remove decorative separators, borders, shadows, transparency and blur while preserving functional indicators.
 
-O Quiet Theme usa o fundo `#161616` como base comum dos aplicativos. Menus, cabeçalhos e cartões ganham presença por contraste de superfície e espaçamento. O visual é plano, com cantos suaves, sem divisores decorativos ou sombras de elevação.
+Use the system typeface and the complete Adwaita icon set. Keep the native GNOME top bar. Notifications should be visually quiet, the OSD compact and the native media cover larger. Use 220 ms as the reference for gentle transitions. Preserve the user's accent color, wallpaper and accessibility settings.
 
-A cor de destaque acompanha o GNOME. Ela identifica foco, ação principal, controles ativos e progresso. Não preenche grandes áreas de decoração.
+These rules include all approved choices and subsequent corrections. There is no separate preferences file or form to consult. Implement the current rules directly; do not restore earlier floating-panel or gray-folder proposals.
 
-As escolhas aprovadas são:
+For agents:
 
-- Densidade confortável e tipografia do sistema.
-- Superfícies sólidas, sem vidro ou blur.
-- Cantos suaves e aparência plana.
-- Seleção neutra, com foco de teclado visível.
-- Barra superior com aparência padrão do GNOME e ícones Adwaita.
-- Notificações visualmente discretas, OSD pequeno e capa musical maior.
-- Transições suaves de referência em **220 ms**.
-- Accent color e wallpaper existentes preservados.
+- Change only the requested property. Radius changes do not imply changes to padding, icons, font sizes or timing.
+- Preserve actions, keyboard focus, contrast and unrelated user settings.
+- Check sources, generated files and the installed theme when relevant.
+- Distinguish working implementation, illustrative diagrams and application-dependent behavior.
 
-As respostas originais ficam em [preferences/approved.json](../preferences/approved.json). A decisão posterior de usar accent color direta no volume também faz parte deste guia.
+## 2. Color and surfaces
 
-### Uso deste documento por agentes
+### 2.1 Tokens
 
-Este Markdown é a referência textual para implementação. Não contém imagens; os exemplos visuais ficam no HTML de leitura.
-
-- Priorizar as decisões atuais deste guia quando elas substituírem respostas históricas do formulário.
-- Alterar apenas a propriedade solicitada: raio não é padding, tamanho de ícone ou duração de animação.
-- Preservar foco, ações, contraste, acessibilidade e preferências que não fazem parte da mudança.
-- Conferir a alteração nos arquivos fonte, no tema gerado e na instalação ativa quando aplicável.
-- Distinguir implementação real, esquema ilustrativo e recurso ainda dependente do aplicativo.
-
-## 2. Paleta e superfícies
-
-### 2.1 Tokens do tema
-
-| Token | Valor | Uso |
+| Token | Value | Role |
 | --- | --- | --- |
-| `canvas` | `#161616` | Fundo de janelas, conteúdo e barras laterais. |
-| `surface` | `#262626` | Cabeçalhos ativos, menus, popovers, diálogos e notificações. |
-| `surface-raised` | `#393939` | Cartões, controles elevados e seleção neutra. |
-| `surface-hover` | `#484848` | Hover de controles que precisam de uma camada adicional. |
-| `text-primary` | `#FFFFFF` | Conteúdo principal, títulos e ações. |
-| `text-secondary` | `#DDE1E6` | Descrições, informações complementares e ícones secundários. |
-| `text-disabled` | `#6F6F6F` | Referência para elementos indisponíveis; não usar como texto essencial ativo. |
-| `accent` | Dinâmico | Cor escolhida em Aparência no GNOME. |
-| `semantic` | Nativo do aplicativo | Erro, aviso, sucesso e outras informações semânticas. |
+| `canvas` | `#161616` | Windows, content and sidebars. |
+| `surface` | `#262626` | Active headers, menus, popovers, dialogs and notifications. |
+| `surface-raised` | `#393939` | Cards, raised controls and neutral selection. |
+| `surface-hover` | `#484848` | Hover states that need another layer. |
+| `text-primary` | `#FFFFFF` | Main content, headings and actions. |
+| `text-secondary` | `#DDE1E6` | Descriptions, supporting information and secondary icons. |
+| `text-disabled` | `#6F6F6F` | Unavailable elements; never essential active text. |
+| `accent` | Dynamic | The GNOME Appearance accent color. |
+| `semantic` | Application native | Error, warning, success and other meaningful states. |
 
-Os tokens expressam papéis. As aplicações podem usar opacidade e cores derivadas nativas para estados específicos; elas não precisam exibir todos os tons da tabela ao mesmo tempo.
+Tokens describe roles. Native opacity and derived colors may remain appropriate for particular states.
 
-### 2.2 Hierarquia
+### 2.2 Hierarchy
 
-| Camada | Superfície | Resultado esperado |
-| --- | --- | --- |
-| Área principal | `canvas` | Bazaar, Pods e Nautilus compartilham uma base escura. |
-| Navegação lateral | `canvas` | A navegação se integra à janela, sem uma faixa clara obrigatória. |
-| Cabeçalho ativo | `surface` | A área de ações aparece sem dominar o conteúdo. |
-| Cabeçalho sem foco | `canvas` | A janela perde destaque sem perder legibilidade. |
-| Menu ou diálogo | `surface` | Uma superfície separada e sólida, sem sombra. |
-| Cartão ou controle | `surface-raised` | O agrupamento fica claro pelo preenchimento. |
+Use `canvas` for both content and navigation. Bazaar, Pods and Nautilus should share this dark base. Active headers use `surface`; inactive headers return to `canvas`. Menus and dialogs use a separate solid `surface`. Cards and controls use `surface-raised`.
 
-**Aplicar:** usar `#161616` no fundo geral e `#393939` nos cartões.
+Do not brighten an entire window to `#393939` or invent a different background for each application solely for decoration.
 
-**Evitar:** mudar a janela inteira para `#393939` ou usar um cinza diferente em cada aplicativo apenas por decoração.
+### 2.3 Accent color
 
-### 2.3 Accent color: preenchimento e detalhes
+Use native accent background/foreground pairs for primary actions and active switches. Preserve visible keyboard focus. Active icons on neutral surfaces may use the native derived accent for contrast. File and row selection stays neutral at `#393939`, with focus indicated separately.
 
-O libadwaita distingue a cor de fundo de destaque, sua cor de texto e uma versão própria para detalhes sobre superfícies neutras. Usar os pares fornecidos pelo sistema mantém essa relação. [Referência do libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html).
-
-| Situação | Regra do Quiet Theme |
-| --- | --- |
-| Botão de ação principal | Fundo de accent color e foreground correspondente. |
-| Switch ativo | Controle nativo, seguindo a accent color. |
-| Foco de teclado | Contorno nativo ou equivalente claramente visível. |
-| Ícone ativo sobre fundo neutro | Pode usar a cor derivada nativa para manter a leitura. |
-| Barra de volume do OSD | **Accent color direta**, sem mistura com branco. |
-| Seleção de linhas e arquivos | Fundo neutro `#393939`; foco continua separado e visível. |
-
-No Shell, a barra do volume usa:
+The volume OSD uses the **direct accent color**, without mixing it with white:
 
 ```css
 .osd-window .level {
@@ -89,7 +55,7 @@ No Shell, a barra do volume usa:
 }
 ```
 
-Em componentes GTK 4/libadwaita próprios, uma ação principal usa:
+For custom GTK 4/libadwaita components:
 
 ```css
 button.suggested-action {
@@ -98,240 +64,169 @@ button.suggested-action {
 }
 ```
 
-Não fixar azul, ciano ou outra cor nos controles para simular a accent color. O azul ANSI do terminal, `#33B1FF`, não substitui a preferência do GNOME. O tom clareado usado pelo sistema em texto ou foco não deve ser confundido com uma segunda cor decorativa.
+Never hardcode blue or cyan to simulate the user's accent. The terminal ANSI blue `#33B1FF` is independent of GNOME preferences. Native lighter text or focus colors are functional derivatives, not extra decorative accents. See the [libadwaita CSS variables reference](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html).
 
-### 2.4 Cores semânticas e conteúdo
+### 2.4 Semantic colors and content
 
-Preservar os significados dos aplicativos. Um erro pode continuar vermelho, e um aviso pode continuar amarelo. Não transformar todos os estados em azul ou cinza.
+Keep errors red and warnings yellow where the application uses those meanings. Do not turn every state blue or gray. Covers, photos, banners, logos and application icons are content; a purple Bazaar banner does not indicate a theme failure.
 
-Capas, fotos, banners, logotipos e ícones de aplicativos são conteúdo. Um banner roxo no Bazaar não indica que o tema deixou de carregar.
+Ptyxis uses its built-in **Oxocarbon Dark** palette. Keep terminal ANSI colors independent of desktop accent colors and CSS.
 
-A paleta ANSI do Ptyxis permanece independente da accent color. Usar a paleta integrada **Oxocarbon Dark**, sem recolorir os programas do terminal pelo CSS do desktop.
+## 3. Geometry and spacing
 
-## 3. Geometria e espaçamento
+### 3.1 Corners
 
-### 3.1 Cantos
-
-Usar uma família de raios, adaptada ao tamanho e à função do componente.
-
-| Componente | Referência atual |
+| Component | Radius |
 | --- | --- |
-| Janelas GTK e cantos da extensão de janelas | 12 px. |
-| Menus principais do Shell e configurações rápidas | 24 px. |
-| Popovers GTK | 12 px. |
-| Cartões, notificações, diálogos do Shell e OSD | 12 px. |
-| Campos de entrada | 12 px. |
-| Capas no cartão musical | 12 px. |
-| Switches, botões circulares e controles divididos | Preservar a geometria funcional nativa. |
+| GTK windows and the existing window-corner extension | 12 px. |
+| Main Shell menus and quick settings | 24 px. |
+| GTK popovers | 12 px. |
+| Cards, notifications, Shell dialogs and OSD | 12 px. |
+| Input fields and media covers | 12 px. |
+| Switches, circles, pills and split controls | Preserve native functional geometry. |
 
-**Token base de curvatura: `radius-base = 12 px`.** Todo componente do projeto que usava raio de 16 px passa a usar 12 px. Os menus do Shell continuam com 24 px; círculos, cápsulas e encaixes nativos permanecem específicos. Não alterar paddings, dimensões de ícones ou tamanhos de fonte de 16 px por causa desta regra.
+The base token is `radius-base = 12 px`. Replace former 16 px radii with 12 px; keep 24 px Shell menus and native circles/pills. Do not change 16 px padding, fonts or icons as part of that rule. Values are logical pixels. Preserve native maximized/tiled window behavior and joined edges in split controls. Never apply a universal radius to every widget.
 
-Os valores são pixels lógicos de referência, não pixels físicos da tela. Janelas maximizadas ou lado a lado mantêm as adaptações nativas do gerenciador de janelas.
+### 3.2 Spacing
 
-Não aplicar um único `border-radius` global a todos os widgets. Nos controles divididos, preservar o encaixe entre o botão e a seta.
+Use comfortable density and a reference scale of **4, 8, 12, 16 and 24 px** for new components. Use 4–8 px for closely related text, 8–12 px between related controls and 16–24 px for card margins and group separation. Do not indiscriminately rewrite existing widget spacing.
 
-### 3.2 Espaçamento
+When labels are clipped, adjust width or layout before reducing text size. Check Portuguese strings and enlarged text.
 
-A densidade aprovada é confortável. Usar **4, 8, 12, 16 e 24 px** como escala de referência para novos componentes, sem reescrever indiscriminadamente o espaçamento dos widgets existentes.
+### 3.3 Borders and shadows
 
-- 4–8 px para relações próximas, como texto e descrição.
-- 8–12 px entre controles relacionados.
-- 16–24 px para margens de cartões e separação de grupos.
+Keep the appearance flat. Remove decorative lines between notifications and calendars, navigation groups and menu items. Preserve resize areas, keyboard focus, errors and other interaction indicators. Prefer a solid card with surrounding space over strong shadows or permanent colored outlines.
 
-Se um rótulo importante estiver cortado, ajustar a largura ou a disposição antes de reduzir a fonte. Validar com os textos em português e com texto ampliado.
+## 4. Typography and icons
 
-### 3.3 Bordas e sombras
+Use the system font family and scale. Native hierarchy and weight distinguish headings, body text and captions. Avoid excessive bold text, long uppercase passages and small essential descriptions. Support enlarged text.
 
-O perfil aprovado é plano. Separar áreas por preenchimento, espaçamento e posição.
+Use **Adwaita in full**, including folders and symbolic icons. Do not install project-specific folder replacements or recolor logos and covers. Status icons may follow the accent when active; semantic colors remain available. Icon themes are separate from application CSS.
 
-Remover linhas decorativas entre notificações e calendário, grupos de navegação e itens de menu. Preservar áreas de redimensionamento, foco, estados de erro e outros indicadores necessários à interação.
+The brand mark is a soft-cornered square frame rotated exactly **45°**, forming a symmetrical upright diamond. Align its vertices to the horizontal and vertical axes. The document reference is 24 × 24 px, a 4 px stroke and a 5 px corner radius. Vertically center the mark beside the project name. This geometry is independent of control radius tokens.
 
-**Aplicar:** um cartão sólido sobre o canvas, com espaço ao redor.
+## 5. Components
 
-**Evitar:** sombra forte, contorno colorido permanente ou uma linha usada apenas para preencher espaço vazio.
+### 5.1 Top bar
 
-## 4. Tipografia e ícones
+Keep the native GNOME base appearance. Add no theme-specific color, rounding, shadows or margins. Do not apply the 12 px radius token to the panel. Do not enable floating Dash to Panel appearance. Preserve the user's extensions, panel position, items and functions.
 
-### 4.1 Tipografia
+### 5.2 Quick settings
 
-Usar a fonte e a escala definidas pelo sistema. Não impor uma família específica aos aplicativos.
+Use `surface` for the menu and `surface-raised` for controls. Active toggles retain neutral backgrounds and accent icons. Split controls must look joined. Show focus during keyboard navigation; avoid a bottom border on only the left half that produces an L-shaped outline.
 
-Diferenciar título, corpo e legenda por hierarquia nativa e peso. Evitar caixa alta em conteúdo longo, fontes pequenas para informações importantes e excesso de texto em negrito.
+### 5.3 Lists, files and selection
 
-Não diminuir o texto de uma descrição importante para fazer um layout caber. A referência de implementação precisa funcionar com ampliação de texto.
+Content and sidebars use `canvas`; selection uses `surface-raised`. Hover may use an appropriate interaction gray. Selection remains recognizable in inactive windows. Keep keyboard focus separate and visible, and preserve native text selection behavior.
 
-### 4.2 Ícones
+### 5.4 Buttons and fields
 
-Usar o conjunto **Adwaita completo**, incluindo pastas, ícones comuns e simbólicos. Não instalar substituições de pastas pelo projeto. A decisão substitui a opção de pastas cinza marcada originalmente no formulário.
+Primary actions use accent fill; secondary actions use neutral surfaces; destructive actions retain their semantics. Fields are quiet at rest and clear when focused. Error messages must explain the issue rather than relying on color alone. Disabled controls should not look available.
 
-Preservar os significados dos pictogramas. Ícones de status podem seguir a accent color quando ativos; cores semânticas continuam disponíveis. Não recolorir logotipos ou capas como se fossem decoração do sistema.
+### 5.5 Notifications
 
-O conjunto de ícones é um recurso separado do CSS. Alterar a pasta do Nautilus por CSS global não substitui um tema de ícones.
+Use solid, flat cards with a clear source/title/message hierarchy. Quiet appearance is a visual choice: never enable Do Not Disturb, mute sounds or hide application actions as a side effect of theme styling.
 
-### 4.3 Símbolo da marca
+### 5.6 Media
 
-O símbolo do Quiet Theme é uma moldura de cantos suaves em forma de losango simétrico, com o quadrado girado exatamente 45°. Os vértices ficam alinhados aos eixos horizontal e vertical. Usar a mesma proporção nos documentos: 24 × 24 px, traço de 4 px e raio de 5 px. Centralizar verticalmente o símbolo e o nome no cabeçalho. Essa geometria de marca não é um token de raio dos controles.
+Use the native MPRIS card with a **68 px** cover when supplied by the player. Keep artwork colors and use the normal fallback icon when no cover exists. Do not fabricate artwork or duplicate controls. A separate music capsule requires a separate implementation decision.
 
-## 5. Componentes
+### 5.7 Volume and brightness
 
-### 5.1 Painel
+Keep the OSD compact, solid and flat, with **12 px** corners. Reference dimensions: **18 px** icon, **12 × 16 px** padding, **4 px** track height and **130 px** minimum track width. Volume fill uses the direct accent color. Preserve native over-amplification semantics and volume behavior.
 
-A barra superior mantém a aparência padrão do GNOME: usar o estilo nativo de base, sem cor, arredondamento, sombra ou margens adicionais do Quiet Theme. Não aplicar o token de raio de 12 px à barra.
+### 5.8 Progress
 
-Não configurar novamente o modo flutuante pelo perfil. As configurações de aparência do Dash to Panel alteradas pelo projeto foram removidas. Preservar a extensão, a posição, os itens e as funções que o usuário utiliza.
+Prefer a thin, continuous track with accent fill. GTK uses a 4 px reference height. Do not turn indeterminate activity into an invented percentage or hide ongoing work.
 
-### 5.2 Configurações rápidas
+### 5.9 Empty states
 
-Menu em `surface`, controles em `surface-raised`. Alternâncias ativas mantêm fundo neutro e identificação por ícone de destaque. Os controles divididos precisam parecer uma única peça.
+Use a quiet icon, short message and little decoration in owned components or application-specific changes. Global CSS must never hide create, connect or recovery actions to make an empty state look cleaner.
 
-O contorno de foco aparece na navegação por teclado. Não desenhar uma borda inferior apenas na metade esquerda do controle: ela cria um contorno em “L”.
+### 5.10 Context menus
 
-### 5.3 Listas, arquivos e seleção
-
-Área de conteúdo e barra lateral usam `canvas`. A seleção usa `surface-raised`; hover pode usar um cinza de interação adequado ao contexto.
-
-Seleção e foco são estados diferentes. Um item selecionado precisa continuar reconhecível quando a janela perde foco, e a navegação de teclado precisa continuar visível. A seleção de texto preserva o comportamento nativo.
-
-### 5.4 Botões e campos
-
-Ações principais são preenchidas com accent color. Ações secundárias usam superfícies neutras; ações destrutivas preservam sua semântica.
-
-Campos ficam discretos em repouso e claros quando recebem foco. Mensagens de erro devem explicar o problema; não depender apenas da mudança de cor.
-
-Estados desabilitados têm menor presença, mas não devem parecer ações disponíveis.
-
-### 5.5 Notificações
-
-Usar cartões sólidos, planos e com hierarquia clara entre origem, título e mensagem. A aparência é silenciosa: pouca decoração e nenhuma sombra de elevação.
-
-“Silenciosa” descreve o tratamento visual. Não ativar Não Perturbe, bloquear sons ou esconder ações dos aplicativos como consequência de uma mudança de tema.
-
-### 5.6 Música
-
-Usar o cartão MPRIS nativo, com capa de **68 px** quando o player fornecer a imagem. A capa é conteúdo e pode ser colorida.
-
-Se não houver capa, usar o ícone de fallback. Não fabricar uma capa nem duplicar controles do player. Uma cápsula musical independente exigiria uma decisão e uma implementação separadas.
-
-### 5.7 Volume e brilho
-
-O OSD é pequeno, sólido e plano, com raio de 12 px. Referências atuais: ícone de **18 px**, padding de **12 × 16 px**, trilha de **4 px** e largura mínima da trilha de **130 px**.
-
-O preenchimento de volume usa a accent color direta. Preservar o estado semântico de sobre-amplificação do controle nativo. Não mudar o comportamento do volume para ajustar apenas a aparência.
-
-### 5.8 Progresso
-
-Preferir trilha contínua e fina, com a accent color indicando avanço. O GTK usa uma referência de 4 px de altura.
-
-A lógica pertence ao aplicativo: não converter atividade indeterminada em uma porcentagem inventada nem ocultar uma tarefa em andamento.
-
-### 5.9 Estados vazios
-
-A direção aprovada é contemplativa: ícone discreto, mensagem curta e pouco ruído.
-
-Essa regra orienta componentes próprios ou alterações específicas por aplicativo. O tema global não deve esconder botões de criar, conectar ou recuperar dados para fazer o estado vazio parecer mais limpo.
-
-### 5.10 Menus de contexto
-
-Menus de contexto, como o do Ptyxis, seguem a regra de agrupamento por espaço. Remover o desenho das linhas de seção, seja ele produzido por um widget `separator` ou por bordas das linhas de uma lista. Preservar atalhos, itens desabilitados, hover, foco e ações disponíveis.
-
-O CSS GTK já carregado por um aplicativo pode permanecer em memória. Validar uma mudança em uma instância nova; não encerrar terminais ou processos do usuário apenas para atualizar a aparência.
+Group items through space. Remove decorative section lines whether they come from `separator` widgets or list-row borders. Preserve shortcuts, disabled items, hover, focus and all available actions. Verify CSS in a fresh application instance; do not terminate user terminals or processes just to refresh styling.
 
 ### 5.11 ArcMenu
 
-O ArcMenu herda o tema do Shell, com o tema próprio da extensão desativado. Neste componente, usar fundo `#161616`, busca `#262626` e busca em hover/foco `#303030`. A seleção usa `#393939`. Menu, busca e itens têm cantos de 12 px, sem borda ou sombra. Indicar foco por mudança de superfície, sem apagar a identificação do item ativo.
+Disable ArcMenu's own theme override so it follows the Shell theme. Use background `#161616`, search `#262626`, search hover/focus `#303030` and selection `#393939`. Menu, search and items have 12 px corners, with no borders or shadows. Indicate focus through a surface change without losing active-item identification.
 
-A fonte do ArcMenu é uma exceção local aprovada: **16 px** no menu e no campo de busca. Não aplicar esse tamanho aos demais componentes ou aplicativos.
+ArcMenu is an approved typography exception: **16 px** for menu and search text. Do not propagate this size to other components.
 
-### 5.12 Steam com AdwSteamGtk
+### 5.12 Steam / AdwSteamGtk
 
-A Steam usa a integração CSS específica em `src/steam.css`, aplicada pelo AdwSteamGtk sobre o Adwaita for Steam. O CSS GTK do desktop não substitui essa integração.
+Use `src/steam.css` through AdwSteamGtk over Adwaita for Steam; desktop GTK CSS does not replace this integration. Use the same canvas, surface and card colors with 12 px corners. Remove decorative shadows/outlines through base-theme tokens while preserving focus, semantic colors, artwork and game content.
 
-Usar canvas `#161616`, cabeçalhos e menus `#262626`, cartões `#393939` e cantos de 12 px. Remover sombras e contornos decorativos pelos tokens do tema base; preservar foco, cores semânticas, capas e conteúdo dos jogos.
+Preserve existing AdwSteamGtk options. Its installer resolves the automatic accent color; reapply after changing the GNOME accent. Do not promise live synchronization. Integration was checked with AdwSteamGtk 0.9.0 and locally installed variables. Library, chat and overlay are covered by the base mechanism; store, community and profile web pages have separate limits. See [Adwaita for Steam](https://github.com/tkashkin/Adwaita-for-Steam).
 
-Manter as opções existentes do AdwSteamGtk. A configuração de accent color automática é resolvida pelo instalador: após mudar a accent color do GNOME, reaplicar a integração para atualizar a Steam. Não prometer sincronização ao vivo.
+`scripts/steam.py` backs up, updates and restores the managed CSS. Let the user restart Steam; never stop games or sessions automatically.
 
-A integração foi verificada com AdwSteamGtk 0.9.0 e as variáveis da instalação local. Biblioteca, chat e overlay são o escopo do mecanismo de temas; páginas web da loja, comunidade e perfis têm limitações próprias. [Referência do Adwaita for Steam](https://github.com/tkashkin/Adwaita-for-Steam).
+## 6. Motion
 
-O instalador guarda o CSS anterior e permite atualização/restauração por `scripts/steam.py`. Reiniciar a Steam fica a cargo do usuário; não encerrar jogos ou sessões automaticamente para aplicar CSS.
+Use **220 ms** for gentle control transitions, favoring small fill/state changes over decorative movement. Respect reduced-motion preferences; GTK 4 transitions are restricted accordingly. Application/Shell animations remain under their own control. Do not change the user's global animation preference.
 
-## 6. Movimento
+## 7. Readability and accessibility
 
-Usar **220 ms** como referência para transições suaves de controles. Preferir mudanças discretas de preenchimento e estado; evitar movimento decorativo constante.
+Use **4.5:1** as the reference minimum for essential normal text and **3:1** for large text, following WCAG size/weight definitions. Disabled controls have specific treatment; this does not justify dim active content. See the [W3C contrast reference](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 
-Respeitar as preferências de acessibilidade. O GTK 4 do tema restringe essas transições à condição de movimento não reduzido. Animações comandadas pelo aplicativo ou pelo Shell continuam sob controle desses componentes.
-
-Não alterar globalmente a preferência de animações do usuário ao aplicar o tema.
-
-## 7. Legibilidade e acessibilidade
-
-Adotar **4,5:1** como referência mínima para texto normal importante e **3:1** para texto grande, observadas as definições de tamanho e peso da WCAG. Elementos inativos têm tratamento específico; isso não autoriza usar texto apagado em conteúdo ativo. [Referência de contraste da W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
-
-As combinações opacas da nossa paleta têm estas relações aproximadas de contraste:
-
-| Fundo | Texto `#FFFFFF` | Texto `#DDE1E6` |
+| Opaque background | White `#FFFFFF` | Secondary `#DDE1E6` |
 | --- | --- | --- |
-| `#161616` | 18,10:1 | 13,78:1 |
-| `#262626` | 15,13:1 | 11,52:1 |
-| `#393939` | 11,55:1 | 8,79:1 |
+| `#161616` | 18.10:1 | 13.78:1 |
+| `#262626` | 15.13:1 | 11.52:1 |
+| `#393939` | 11.55:1 | 8.79:1 |
 
-Esses valores não validam automaticamente componentes com transparência, overlays, imagens ou cores derivadas. Verificar a combinação final renderizada.
+These approximate ratios do not validate overlays, images, transparency or derived colors. Check final rendered combinations. Test keyboard use, enlarged text, high contrast and accessible names using [GNOME accessibility guidance](https://developer.gnome.org/hig/guidelines/accessibility.html). Preserve functional indicators.
 
-Testar teclado, texto ampliado, alto contraste e nomes acessíveis, conforme as [orientações de acessibilidade do GNOME](https://developer.gnome.org/hig/guidelines/accessibility.html). O tema não deve remover indicadores funcionais para atender a uma preferência estética.
+## 8. Implementation and installation policy
 
-## 8. Escopo de implementação
-
-| Camada | O que o projeto controla | Limite |
-| --- | --- | --- |
-| GNOME Shell | CSS de painel, menus, notificações e OSD. | Layouts e comportamentos podem depender do Shell ou de extensões. |
-| GTK 3 | Camada visual sobre Adwaita escuro. | Não oferece a mesma integração dinâmica de accent color do libadwaita. |
-| GTK 4/libadwaita | Tokens de superfície e ajustes de componentes. | Aplicativos podem sobrescrever estilos ou usar widgets próprios. |
-| Flatpak GTK | Acesso de leitura ao CSS e ao tema instalado. | Aplicativos precisam ser reabertos; runtimes e estilos próprios podem variar. |
-| Ícones | Seleção do conjunto Adwaita existente. | Sem conjunto próprio de pastas; conteúdo e ícones de aplicativos permanecem independentes. |
-| Extensões existentes | Cantos e sombras compatíveis; barra superior preservada. | Não voltar a personalizar o painel ou instalar outra extensão para simular um desenho do HTML. |
-
-O guia HTML reúne as regras atuais e ilustrações identificadas. Os esquemas não são capturas do GNOME nem comprovam a implementação de cada comportamento.
-
-## 9. Referências do projeto
-
-| Arquivo | Papel |
+| Layer | Scope and limits |
 | --- | --- |
-| [agents.md](agents.md) | Instruções para agentes. |
-| [guidelines.md](guidelines.md) | Regras de design atuais, em texto. |
-| [guidelines.html](guidelines.html) | Guia ilustrado para leitura. |
-| [preferences/approved.json](../preferences/approved.json) | Respostas originais; decisões posteriores deste guia prevalecem. |
-| [src/](../src/) | Estilos do Shell, GTK e Steam. |
-| [assets/](../assets/) | Fontes das ilustrações e capturas usadas pelo guia. |
+| GNOME Shell | Menu, notification and OSD CSS; native panel base preserved. Layout/behavior may depend on extensions. |
+| GTK 3 | An overlay on Adwaita dark; accent integration differs from libadwaita. |
+| GTK 4/libadwaita | Surface tokens and component adjustments; applications may override styles. |
+| Flatpak GTK | Read-only access to installed CSS/theme; restart applications; runtimes and app styles can differ. |
+| Icons | Select existing Adwaita; no custom folder pack. |
+| Existing extensions | Configure compatible corners/shadows without installing extensions or redesigning the panel. |
 
-Quando surgir uma nova decisão visual, atualizar o guia e a implementação correspondente. Preservar as respostas originais.
+The reversible settings helper implements these approved rules directly: disable ArcMenu's own theme override, set the existing active Rounded Window Corners extension to 12 px corners and zero shadow opacity/border width, select Adwaita icons and deploy generated theme files. Skip unavailable extensions. Preserve accent color, wallpaper, fonts, reduced motion, sounds and Do Not Disturb.
 
-### Regeneração dos documentos visuais
+Keep the existing `apply-preferences` / `restore-preferences` commands and local `~/.local/share/oxocarbon/preferences.json` backup state compatible with installed systems. This runtime state is not a source preferences document. Restore only unchanged managed values/files; preserve subsequent user edits.
 
-O Markdown é a fonte textual. As figuras são inseridas apenas na versão de leitura por `scripts/render-guide.py`, sem adicionar imagens a este arquivo.
+Public branding is Quiet Theme. Internal `Oxocarbon` identifiers and `oxocarbon` installation paths remain compatible with existing installations. Do not rename them globally.
 
-Execute os comandos a partir da raiz do repositório.
+Illustrations are labeled diagrams or real GTK sample captures. They do not prove that all applications implement every illustrated behavior.
+
+## 9. Project documents and maintenance
+
+- [agents.md](agents.md): agent instructions.
+- [guidelines.md](guidelines.md): authoritative English design rules, text only.
+- [guidelines.html](guidelines.html): Portuguese illustrated reader edition.
+- [src/](../src/): editable Shell, GTK and Steam styles.
+- [assets/](../assets/): illustration sources and GTK captures.
+
+Keep decisions synchronized between the English Markdown and Portuguese HTML. Edit Portuguese prose directly in the HTML; do not replace it with an automatic English rendering. Keep `docs/` limited to these three files and distribute no PDFs.
+
+Run from the repository root:
 
 ```bash
+python3 scripts/build.py
+python3 scripts/validate.py
+# Optional image updates:
 python3 scripts/render-guide-figures.py
 python3 scripts/preview-menu.py
 python3 scripts/preview.py --output assets/approved-gtk4.png
 python3 scripts/render-guide.py
 ```
 
-A saída de leitura é exclusivamente HTML; não gerar ou distribuir PDF. A fonte para agentes é este único arquivo `docs/guidelines.md`.
+The last command refreshes the eight embedded illustrations in the existing Portuguese HTML without changing its prose. Diagram generation needs optional Playwright/Chromium; GTK captures need a working graphical session. Keep image captions explicit about diagrams versus real captures.
 
-As ferramentas de documentação usam as dependências opcionais Python Markdown e Playwright com Chromium. As capturas reais de GTK precisam de uma sessão gráfica acessível. Os esquemas em `assets/guide-figures.html` são desenhados em HTML/SVG e renderizados pelo navegador; não devem ser apresentados como capturas do desktop. Manter legendas que identifiquem o tipo de cada figura.
+## 10. Delivery review
 
-## 10. Revisão antes de entregar
-
-- [ ] O fundo principal continua em `#161616`?
-- [ ] As três superfícies têm papéis claros e coerentes entre os aplicativos?
-- [ ] A accent color acompanha a preferência do GNOME?
-- [ ] O volume usa a accent color direta, sem clareamento para ciano?
-- [ ] O visual continua plano, sólido e sem divisores decorativos?
-- [ ] Texto, seleção e foco continuam legíveis em todos os estados?
-- [ ] Os textos em português e o texto ampliado cabem sem cortes importantes?
-- [ ] Teclado, alto contraste e movimento reduzido foram considerados?
-- [ ] Ações, erros, avisos e operações em andamento continuam acessíveis?
-- [ ] GTK 3, GTK 4 e Flatpak foram verificados separadamente?
-- [ ] Protótipos, mudanças aplicadas e limitações estão identificados corretamente?
-- [ ] Instalação e restauração preservam as preferências anteriores e as edições posteriores?
+- Keep the shared `#161616` canvas and clear surface roles.
+- Check dynamic accents, direct volume fill and semantic colors.
+- Keep solid, flat styling without decorative separators.
+- Verify focus, text, selection, disabled states and actions.
+- Check Portuguese strings, enlarged text, keyboard use, high contrast and reduced motion.
+- Verify GTK 3, GTK 4 and Flatpak separately.
+- Identify prototypes, implemented behavior and application-dependent limits accurately.
+- Verify installation and rollback preserve earlier preferences and later user edits.
