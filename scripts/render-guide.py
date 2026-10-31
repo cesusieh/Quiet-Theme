@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render GUIDELINES.md as a standalone HTML document. Requires Python Markdown."""
+"""Render guidelines.md as a standalone HTML document. Requires Python Markdown."""
 import base64
 from pathlib import Path
 import re
@@ -8,8 +8,8 @@ try:
 except ImportError:
     raise SystemExit('Install the optional document dependency: python3 -m pip install Markdown')
 ROOT=Path(__file__).resolve().parent.parent
-SOURCE=ROOT/'GUIDELINES.md'
-OUTPUT=ROOT/'preview/oxocarbon-guidelines.html'
+SOURCE=ROOT/'docs/guidelines.md'
+OUTPUT=ROOT/'docs/guidelines.html'
 md=Markdown(extensions=['tables','fenced_code','toc'],extension_configs={'toc':{'toc_depth':'2-2'}})
 body=md.convert(SOURCE.read_text())
 body=re.sub(r'<h1[^>]*>.*?</h1>','',body,count=1,flags=re.S)
@@ -27,7 +27,7 @@ figures=[
 ]
 for number,(heading,filename,caption) in enumerate(figures,1):
     narrow=' figure-narrow' if filename=='context-menu.png' else ''
-    figure=f'<figure class="guide-figure{narrow}"><img alt="Figura {number}: {caption}" src="preview/guide-figures/{filename}" /><figcaption>Figura {number}. {caption}</figcaption></figure>'
+    figure=f'<figure class="guide-figure{narrow}"><img alt="Figura {number}: {caption}" src="assets/guide-figures/{filename}" /><figcaption>Figura {number}. {caption}</figcaption></figure>'
     pattern=r'(<h[23][^>]*>'+re.escape(heading)+r'</h[23]>)'
     body,count=re.subn(pattern,lambda match:match[1]+figure,body,count=1)
     if count!=1:raise SystemExit('Missing figure heading: '+heading)
@@ -55,7 +55,7 @@ css='''
 '''
 colors=[('#161616','Canvas'),('#262626','Surface'),('#393939','Raised'),('#DDE1E6','Secondary'),('#FFFFFF','Primary')]
 chips=''.join(f'<div class="token"><div class="chip" style="--tone:{color}" aria-label="{name}: {color}"></div><span><strong>{name}</strong>{color}</span></div>' for color,name in colors)
-output=f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quiet Theme · Guia de design</title><style>{css}</style></head><body><div class="page"><header class="masthead"><span class="brand"><span class="brandmark" aria-hidden="true"></span>QUIET THEME</span><span class="edition">Design guidelines · v1.1</span></header><div class="hero"><span class="eyebrow">A referência visual do projeto</span><h1>Quiet Theme para GNOME.</h1><p>Guia de design: superfícies, cor, forma e interação.</p><div class="palette">{chips}</div></div><div class="layout"><nav class="guide-nav" aria-label="Sumário do guia"><div class="nav-title">Neste documento</div><details open><summary>Sumário</summary>{md.toc}</details><div class="nav-note">Direção aprovada em 31/10/2026.<br>O laboratório explora possibilidades; este guia registra as regras atuais.</div></nav><main class="document">{body}</main></div><footer class="foot">Quiet Theme para GNOME · guia 1.1 · 31/10/2026<br>Gerado a partir de GUIDELINES.md. Documento independente, com seis esquemas visuais e duas capturas GTK incorporados.</footer></div></body></html>'''
+output=f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quiet Theme · Guia de design</title><style>{css}</style></head><body><div class="page"><header class="masthead"><span class="brand"><span class="brandmark" aria-hidden="true"></span>QUIET THEME</span><span class="edition">Design guidelines · v1.1</span></header><div class="hero"><span class="eyebrow">A referência visual do projeto</span><h1>Quiet Theme para GNOME.</h1><p>Guia de design: superfícies, cor, forma e interação.</p><div class="palette">{chips}</div></div><div class="layout"><nav class="guide-nav" aria-label="Sumário do guia"><div class="nav-title">Neste documento</div><details open><summary>Sumário</summary>{md.toc}</details><div class="nav-note">Direção aprovada em 31/10/2026.<br>Este guia registra as regras atuais do tema.</div></nav><main class="document">{body}</main></div><footer class="foot">Quiet Theme para GNOME · guia 1.1 · 31/10/2026<br>Gerado a partir de guidelines.md. Documento independente, com seis esquemas visuais e duas capturas GTK incorporados.</footer></div></body></html>'''
 OUTPUT.parent.mkdir(exist_ok=True);OUTPUT.write_text(output)
 print(OUTPUT)
 

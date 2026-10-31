@@ -23,7 +23,7 @@ As escolhas aprovadas são:
 - Transições suaves de referência em **220 ms**.
 - Accent color e wallpaper existentes preservados.
 
-As respostas originais ficam em [preferences/approved.json](preferences/approved.json). A decisão posterior de usar accent color direta no volume também faz parte deste guia.
+As respostas originais ficam em [preferences/approved.json](../preferences/approved.json). A decisão posterior de usar accent color direta no volume também faz parte deste guia.
 
 ### Uso deste documento por agentes
 
@@ -289,38 +289,37 @@ Testar teclado, texto ampliado, alto contraste e nomes acessíveis, conforme as 
 | Ícones | Seleção do conjunto Adwaita existente. | Sem conjunto próprio de pastas; conteúdo e ícones de aplicativos permanecem independentes. |
 | Extensões existentes | Cantos e sombras compatíveis; barra superior preservada. | Não voltar a personalizar o painel ou instalar outra extensão para simular um desenho do HTML. |
 
-O artefato HTML é um laboratório de propostas e um formulário de escolhas. Não é uma captura do GNOME nem prova de que cada comportamento desenhado já foi implementado.
+O guia HTML reúne as regras atuais e ilustrações identificadas. Os esquemas não são capturas do GNOME nem comprovam a implementação de cada comportamento.
 
 ## 9. Referências do projeto
 
 | Arquivo | Papel |
 | --- | --- |
-| [GUIDELINES.md](GUIDELINES.md) | Regras de design atuais. |
-| [preferences/approved.json](preferences/approved.json) | Respostas originais do formulário. |
-| [preferences/IMPLEMENTATION.md](preferences/IMPLEMENTATION.md) | Aplicação das respostas e limitações conhecidas. |
-| [src/shell.css](src/shell.css) | Overrides do GNOME Shell. |
-| [src/gtk3.css](src/gtk3.css) | Estilo GTK 3. |
-| [src/gtk4.css](src/gtk4.css) | Estilo GTK 4/libadwaita. |
-| [VALIDATION.md](VALIDATION.md) | Registro de verificações e testes pendentes. |
-| [preview/oxocarbon-lab.html](preview/oxocarbon-lab.html) | Exploração visual e formulário. |
-| [gnome-oxocarbon-ptyxis-tema.md](gnome-oxocarbon-ptyxis-tema.md) | Especificação inicial e origem da paleta. |
+| [agents.md](agents.md) | Instruções para agentes. |
+| [guidelines.md](guidelines.md) | Regras de design atuais, em texto. |
+| [guidelines.html](guidelines.html) | Guia ilustrado para leitura. |
+| [preferences/approved.json](../preferences/approved.json) | Respostas originais; decisões posteriores deste guia prevalecem. |
+| [src/](../src/) | Estilos do Shell, GTK e Steam. |
+| [assets/](../assets/) | Fontes das ilustrações e capturas usadas pelo guia. |
 
-Quando surgir uma nova decisão visual, atualizar o guia e a implementação correspondente. Preservar as respostas originais e distinguir novas decisões de opções que apenas aparecem no laboratório.
+Quando surgir uma nova decisão visual, atualizar o guia e a implementação correspondente. Preservar as respostas originais.
 
 ### Regeneração dos documentos visuais
 
 O Markdown é a fonte textual. As figuras são inseridas apenas na versão de leitura por `scripts/render-guide.py`, sem adicionar imagens a este arquivo.
 
+Execute os comandos a partir da raiz do repositório.
+
 ```bash
 python3 scripts/render-guide-figures.py
 python3 scripts/preview-menu.py
-python3 scripts/preview.py --output preview/approved-gtk4.png
+python3 scripts/preview.py --output assets/approved-gtk4.png
 python3 scripts/render-guide.py
 ```
 
-A saída de leitura é exclusivamente HTML; não gerar ou distribuir PDF. A fonte para agentes é este único arquivo `GUIDELINES.md`.
+A saída de leitura é exclusivamente HTML; não gerar ou distribuir PDF. A fonte para agentes é este único arquivo `docs/guidelines.md`.
 
-As ferramentas de documentação usam as dependências opcionais Python Markdown e Playwright com Chromium. As capturas reais de GTK precisam de uma sessão gráfica acessível. Os esquemas em `preview/guide-figures.html` são desenhados em HTML/SVG e renderizados pelo navegador; não devem ser apresentados como capturas do desktop. Manter legendas que identifiquem o tipo de cada figura.
+As ferramentas de documentação usam as dependências opcionais Python Markdown e Playwright com Chromium. As capturas reais de GTK precisam de uma sessão gráfica acessível. Os esquemas em `assets/guide-figures.html` são desenhados em HTML/SVG e renderizados pelo navegador; não devem ser apresentados como capturas do desktop. Manter legendas que identifiquem o tipo de cada figura.
 
 ## 10. Revisão antes de entregar
 

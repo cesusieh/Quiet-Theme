@@ -91,8 +91,6 @@ def main():
         ('org.gnome.desktop.interface', 'gtk-theme', 'Oxocarbon'),
         ('org.gnome.desktop.interface', 'color-scheme', 'prefer-dark'),
         ('org.gnome.desktop.interface', 'accent-color', 'blue'),
-        ('org.gnome.desktop.background', 'picture-uri', (ROOT / 'wallpapers/oxocarbon-neutral.svg').as_uri()),
-        ('org.gnome.desktop.background', 'picture-uri-dark', (ROOT / 'wallpapers/oxocarbon-neutral.svg').as_uri()),
     ]
     for schema, key, value in changes:
         subprocess.run(['gsettings', 'set', schema, key, value], env=env, check=True)

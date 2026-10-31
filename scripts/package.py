@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent.parent
 out=ROOT/'dist/quiet-theme-0.1.0.tar.gz'
 out.parent.mkdir(exist_ok=True)
 with tarfile.open(out,'w:gz') as archive:
-    for name in ['build/Oxocarbon','preferences','build/manifest.json','src','scripts','wallpapers','preview/design.svg','preview/design.png','licenses','LICENSE','README.md','GUIDELINES.md','preview/oxocarbon-guidelines.html','preview/approved-gtk4.png','preview/guide-figures.html','preview/guide-figures','VALIDATION.md','gnome-oxocarbon-ptyxis-tema.md']:
+    for name in ['build/Oxocarbon','build/manifest.json','preferences','src','scripts','assets','docs','licenses','README.md']:
         path=ROOT/name
         paths=sorted(path.rglob('*')) if path.is_dir() else [path]
         for f in paths:

@@ -22,7 +22,7 @@
 <li><a href="#10-revisao-antes-de-entregar">10. Revisão antes de entregar</a></li>
 </ul>
 </div>
-</details><div class="nav-note">Direção aprovada em 31/10/2026.<br>O laboratório explora possibilidades; este guia registra as regras atuais.</div></nav><main class="document">
+</details><div class="nav-note">Direção aprovada em 31/10/2026.<br>Este guia registra as regras atuais do tema.</div></nav><main class="document">
 <p><strong>Versão do guia:</strong> 1.1 · <strong>Atualizado:</strong> 31 de outubro de 2026 · <strong>Estado:</strong> direção aprovada</p>
 <p>Um desktop escuro, simples e legível. O conteúdo ocupa o primeiro plano; o tema organiza as superfícies e torna as interações claras.</p>
 <p>Este guia registra as decisões do projeto. Ele não é uma promessa de controle sobre a aparência ou o comportamento de todos os aplicativos.</p>
@@ -40,7 +40,7 @@
 <li>Transições suaves de referência em <strong>220 ms</strong>.</li>
 <li>Accent color e wallpaper existentes preservados.</li>
 </ul>
-<p>As respostas originais ficam em <span class="project-reference" title="Arquivo no projeto: preferences/approved.json">preferences/approved.json</span>. A decisão posterior de usar accent color direta no volume também faz parte deste guia.</p>
+<p>As respostas originais ficam em <span class="project-reference" title="Arquivo no projeto: ../preferences/approved.json">preferences/approved.json</span>. A decisão posterior de usar accent color direta no volume também faz parte deste guia.</p>
 <h3 id="uso-deste-documento-por-agentes">Uso deste documento por agentes</h3>
 <p>Este Markdown é a referência textual para implementação. Não contém imagens; os exemplos visuais ficam no HTML de leitura.</p>
 <ul>
@@ -391,7 +391,7 @@
 </tr>
 </tbody>
 </table>
-<p>O artefato HTML é um laboratório de propostas e um formulário de escolhas. Não é uma captura do GNOME nem prova de que cada comportamento desenhado já foi implementado.</p>
+<p>O guia HTML reúne as regras atuais e ilustrações identificadas. Os esquemas não são capturas do GNOME nem comprovam a implementação de cada comportamento.</p>
 <h2 id="9-referencias-do-projeto">9. Referências do projeto</h2>
 <table>
 <thead>
@@ -402,53 +402,42 @@
 </thead>
 <tbody>
 <tr>
-<td><span class="project-reference" title="Arquivo no projeto: GUIDELINES.md">GUIDELINES.md</span></td>
-<td>Regras de design atuais.</td>
+<td><span class="project-reference" title="Arquivo no projeto: agents.md">agents.md</span></td>
+<td>Instruções para agentes.</td>
 </tr>
 <tr>
-<td><span class="project-reference" title="Arquivo no projeto: preferences/approved.json">preferences/approved.json</span></td>
-<td>Respostas originais do formulário.</td>
+<td><span class="project-reference" title="Arquivo no projeto: guidelines.md">guidelines.md</span></td>
+<td>Regras de design atuais, em texto.</td>
 </tr>
 <tr>
-<td><span class="project-reference" title="Arquivo no projeto: preferences/IMPLEMENTATION.md">preferences/IMPLEMENTATION.md</span></td>
-<td>Aplicação das respostas e limitações conhecidas.</td>
+<td><span class="project-reference" title="Arquivo no projeto: guidelines.html">guidelines.html</span></td>
+<td>Guia ilustrado para leitura.</td>
 </tr>
 <tr>
-<td><span class="project-reference" title="Arquivo no projeto: src/shell.css">src/shell.css</span></td>
-<td>Overrides do GNOME Shell.</td>
+<td><span class="project-reference" title="Arquivo no projeto: ../preferences/approved.json">preferences/approved.json</span></td>
+<td>Respostas originais; decisões posteriores deste guia prevalecem.</td>
 </tr>
 <tr>
-<td><span class="project-reference" title="Arquivo no projeto: src/gtk3.css">src/gtk3.css</span></td>
-<td>Estilo GTK 3.</td>
+<td><span class="project-reference" title="Arquivo no projeto: ../src/">src/</span></td>
+<td>Estilos do Shell, GTK e Steam.</td>
 </tr>
 <tr>
-<td><span class="project-reference" title="Arquivo no projeto: src/gtk4.css">src/gtk4.css</span></td>
-<td>Estilo GTK 4/libadwaita.</td>
-</tr>
-<tr>
-<td><span class="project-reference" title="Arquivo no projeto: VALIDATION.md">VALIDATION.md</span></td>
-<td>Registro de verificações e testes pendentes.</td>
-</tr>
-<tr>
-<td><span class="project-reference" title="Arquivo no projeto: preview/oxocarbon-lab.html">preview/oxocarbon-lab.html</span></td>
-<td>Exploração visual e formulário.</td>
-</tr>
-<tr>
-<td><span class="project-reference" title="Arquivo no projeto: gnome-oxocarbon-ptyxis-tema.md">gnome-oxocarbon-ptyxis-tema.md</span></td>
-<td>Especificação inicial e origem da paleta.</td>
+<td><span class="project-reference" title="Arquivo no projeto: ../assets/">assets/</span></td>
+<td>Fontes das ilustrações e capturas usadas pelo guia.</td>
 </tr>
 </tbody>
 </table>
-<p>Quando surgir uma nova decisão visual, atualizar o guia e a implementação correspondente. Preservar as respostas originais e distinguir novas decisões de opções que apenas aparecem no laboratório.</p>
+<p>Quando surgir uma nova decisão visual, atualizar o guia e a implementação correspondente. Preservar as respostas originais.</p>
 <h3 id="regeneracao-dos-documentos-visuais">Regeneração dos documentos visuais</h3>
 <p>O Markdown é a fonte textual. As figuras são inseridas apenas na versão de leitura por <code>scripts/render-guide.py</code>, sem adicionar imagens a este arquivo.</p>
+<p>Execute os comandos a partir da raiz do repositório.</p>
 <pre><code class="language-bash">python3 scripts/render-guide-figures.py
 python3 scripts/preview-menu.py
-python3 scripts/preview.py --output preview/approved-gtk4.png
+python3 scripts/preview.py --output assets/approved-gtk4.png
 python3 scripts/render-guide.py
 </code></pre>
-<p>A saída de leitura é exclusivamente HTML; não gerar ou distribuir PDF. A fonte para agentes é este único arquivo <code>GUIDELINES.md</code>.</p>
-<p>As ferramentas de documentação usam as dependências opcionais Python Markdown e Playwright com Chromium. As capturas reais de GTK precisam de uma sessão gráfica acessível. Os esquemas em <code>preview/guide-figures.html</code> são desenhados em HTML/SVG e renderizados pelo navegador; não devem ser apresentados como capturas do desktop. Manter legendas que identifiquem o tipo de cada figura.</p>
+<p>A saída de leitura é exclusivamente HTML; não gerar ou distribuir PDF. A fonte para agentes é este único arquivo <code>docs/guidelines.md</code>.</p>
+<p>As ferramentas de documentação usam as dependências opcionais Python Markdown e Playwright com Chromium. As capturas reais de GTK precisam de uma sessão gráfica acessível. Os esquemas em <code>assets/guide-figures.html</code> são desenhados em HTML/SVG e renderizados pelo navegador; não devem ser apresentados como capturas do desktop. Manter legendas que identifiquem o tipo de cada figura.</p>
 <h2 id="10-revisao-antes-de-entregar">10. Revisão antes de entregar</h2>
 <ul>
 <li>[ ] O fundo principal continua em <code class="color-token"><i style="background:#161616" aria-hidden="true"></i>#161616</code>?</li>
@@ -463,4 +452,4 @@ python3 scripts/render-guide.py
 <li>[ ] GTK 3, GTK 4 e Flatpak foram verificados separadamente?</li>
 <li>[ ] Protótipos, mudanças aplicadas e limitações estão identificados corretamente?</li>
 <li>[ ] Instalação e restauração preservam as preferências anteriores e as edições posteriores?</li>
-</ul></main></div><footer class="foot">Quiet Theme para GNOME · guia 1.1 · 31/10/2026<br>Gerado a partir de GUIDELINES.md. Documento independente, com seis esquemas visuais e duas capturas GTK incorporados.</footer></div></body></html>
+</ul></main></div><footer class="foot">Quiet Theme para GNOME · guia 1.1 · 31/10/2026<br>Gerado a partir de guidelines.md. Documento independente, com seis esquemas visuais e duas capturas GTK incorporados.</footer></div></body></html>

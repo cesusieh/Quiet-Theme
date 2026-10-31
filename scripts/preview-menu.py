@@ -6,7 +6,7 @@ import gi
 gi.require_version('Gtk','4.0');gi.require_version('Adw','1')
 from gi.repository import Gtk,Adw,Gio,Gdk,Gsk,GLib
 ROOT=Path(__file__).resolve().parent.parent
-p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'preview/guide-figures/context-menu.png');args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'assets/guide-figures/context-menu.png');args=p.parse_args()
 app=Adw.Application(application_id='io.github.oxocarbon.MenuPreview',flags=Gio.ApplicationFlags.NON_UNIQUE)
 errors=[]
 def activate(app):
