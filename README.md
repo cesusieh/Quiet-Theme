@@ -27,6 +27,38 @@ Requer Python 3, PyGObject, introspecção GTK 3/4, GNOME Shell e `/usr/share/gn
 
 A validação verifica a sintaxe do CSS, as cores de destaque dinâmicas do Shell, as referências a recursos e ciclos reais de instalação e restauração em diretórios temporários. A revisão visual nos aplicativos continua necessária.
 
+## Nix e Home Manager
+
+A flake exporta o pacote GTK em `packages.x86_64-linux.gtk` (também como `default`) e o módulo opt-in em `homeModules.gtk`. O pacote contém somente os recursos de GTK 3/4 e suas licenças; não instala GNOME Shell, Flatpak, portais, cursor, fontes ou configurações do compositor.
+
+```nix
+inputs.quiet-theme = {
+  url = "git+ssh://git@github.com/cesusieh/quiet-theme.git";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+```
+
+Importe o módulo na configuração do usuário do Home Manager:
+
+```nix
+{
+  imports = [ inputs.quiet-theme.homeModules.gtk ];
+
+  quiet.gtk.enable = true;
+  # quiet.gtk.package = inputs.quiet-theme.packages.${pkgs.system}.gtk;
+  # quiet.gtk.preferDark = true;
+}
+```
+
+O módulo usa o `pkgs` do consumidor, seleciona `Oxocarbon` apenas para GTK 3, compõe o CSS do GTK 4 antes das regras adicionais do usuário e solicita a aparência escura pelo dconf. `gtk.gtk3.enable = false` e `gtk.gtk4.enable = false` continuam sendo respeitados. O roteamento dos portais permanece responsabilidade do sistema consumidor. A personalização global de libadwaita é um mecanismo não oficial e alguns aplicativos podem ignorar ou conflitar com o CSS.
+
+O primeiro sistema publicado e verificado é `x86_64-linux`. O teste do módulo usa Home Manager `6eb2d33d1d0c95a37ef6443c88e6c1686012ee8b`, Nixpkgs `ac588ef1c914865dad517b337ea0eb9694a4021c` e `home.stateVersion = "25.05"`. O acesso ao repositório privado deve ser configurado pelo Git/SSH do consumidor; não inclua credenciais na URL nem caminhos locais no lockfile.
+
+```bash
+nix build .#gtk --no-link
+nix flake check
+```
+
 ## Instalar e remover
 
 Para instalar apenas os arquivos:
