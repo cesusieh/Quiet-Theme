@@ -8,6 +8,6 @@ The public name is Quiet Theme. Existing `Oxocarbon` identifiers, app IDs and in
 
 Documentation is HTML for readers and `docs/guidelines.md` for agents. Do not generate or distribute PDFs. Keep README.md and the illustrated HTML in Portuguese; maintain docs/agents.md and docs/guidelines.md in English. Update both editions when rules change. scripts/render-guide.py only refreshes embedded images; it must preserve Portuguese prose.
 
-Run commands from the repository root. Keep only README.md as a visible root file; project licenses belong in licenses/. docs/ contains only agents.md, guidelines.md and guidelines.html. Guide illustration sources and captures belong in assets/.
+Run commands from the repository root. Keep only README.md and the Nix entrypoints flake.nix and flake.lock as visible root files; project licenses belong in licenses/. Nix package and module implementations belong in nix/. docs/ contains only agents.md, guidelines.md and guidelines.html. Guide illustration sources and captures belong in assets/.
 
 Python style: use four-space indentation, spaces around operators, one statement per line and blank lines between logical blocks. Format scripts with `black scripts` before committing. Keep formatting changes separate from behavior changes.
