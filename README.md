@@ -4,8 +4,6 @@
 
 Superfícies escuras e sólidas, espaçamento confortável e visual plano para GTK 3 e GTK 4/libadwaita. Funciona em qualquer desktop, incluindo Hyprland e GNOME. Versão atual: **0.2.0**.
 
-![Quiet Theme em uma janela com widgets reais de GTK 4/libadwaita](assets/approved-gtk4.png)
-
 ## Estrutura
 
 | Pasta | Módulo | Obrigatório |
@@ -14,9 +12,8 @@ Superfícies escuras e sólidas, espaçamento confortável e visual plano para G
 | [`gnome/`](gnome/README.md) | Tema do GNOME Shell 50.x. | Não |
 | [`nix/`](nix/README.md) | Pacote e módulo do Home Manager (alternativa ao `install.sh`). | Não |
 | [`steam/`](steam/README.md) | CSS para a Steam via AdwSteamGtk. | Não |
-| [`flatpak/`](flatpak/README.md) | Acesso dos apps Flatpak ao tema. | Não |
 
-Também há `docs/` (diretrizes de design), `assets/` (captura da prévia) e `licenses/`.
+Também há `docs/` (diretrizes de design) e `licenses/`.
 
 ## Instalar o núcleo
 
@@ -41,9 +38,24 @@ Quem instalou com a versão 0.1.0 (scripts em Python) precisa remover a instala�
 - **Cantos:** as janelas GTK usam raio de 12 px. Use o mesmo valor em `decoration { rounding = 12 }` para os cantos baterem.
 - **Cor de destaque:** o libadwaita lê o destaque pelo mesmo portal; quando nenhum portal informa, usa o azul padrão.
 
+## Apps Flatpak
+
+Depois de instalar o núcleo, libere a leitura do tema e importe o CSS do GTK 3 (o GTK 4 já recebe o import pelo `install.sh`):
+
+```bash
+flatpak override --user \
+  --filesystem=xdg-config/gtk-3.0:ro \
+  --filesystem=xdg-config/gtk-4.0:ro \
+  --filesystem=xdg-data/themes/Oxocarbon:ro
+printf '@import url("file://%s/.local/share/themes/Oxocarbon/gtk-3.0/gtk.css");\n' \
+  "$HOME" >> ~/.config/gtk-3.0/gtk.css
+```
+
+Para desfazer, apague essa linha de `~/.config/gtk-3.0/gtk.css` e as três entradas de `~/.local/share/flatpak/overrides/global`. Não use `flatpak override --user --reset`, que apaga também outras permissões globais.
+
 ## Design
 
-O fundo compartilhado usa `#161616`; cabeçalhos e menus usam `#262626`; cartões e seleções neutras usam `#393939`. A maioria dos cantos tem raio de 12 px. Os controles acompanham a cor de destaque do sistema; cores semânticas e imagens dos aplicativos preservam seu significado. Detalhes nas [diretrizes em inglês](docs/guidelines.md) e no [guia ilustrado em português](docs/guidelines.html). Instruções para agentes: [docs/agents.md](docs/agents.md).
+O fundo compartilhado usa `#161616`; cabeçalhos e menus usam `#262626`; cartões e seleções neutras usam `#393939`. A maioria dos cantos tem raio de 12 px. Os controles acompanham a cor de destaque do sistema; cores semânticas e imagens dos aplicativos preservam seu significado. Detalhes nas [diretrizes em inglês](docs/guidelines.md). Instruções para agentes: [docs/agents.md](docs/agents.md).
 
 O nome público é **Quiet Theme**; o identificador interno `Oxocarbon` continua por compatibilidade com instalações anteriores.
 
