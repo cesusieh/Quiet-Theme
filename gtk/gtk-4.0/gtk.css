@@ -1,5 +1,3 @@
-/* Canvas-first hierarchy: windows/views #161616, menus/headers #262626.
- * Oxocarbon surfaces. Accent and semantic colors remain owned by libadwaita. */
 :root {
   --window-bg-color: #161616;
   --window-fg-color: #ffffff;
@@ -28,15 +26,12 @@
   --thumbnail-fg-color: #ffffff;
 }
 
-/* Nautilus and GTK places sidebars: keep group spacing, remove drawn rules.
- * Leave resize handles, row selection, and keyboard focus untouched. */
 placessidebar separator {
   background: transparent;
   border: none;
   box-shadow: none;
 }
 
-/* Approved flat treatment. Avoid global outline resets: keyboard focus survives. */
 :root {
   --oxocarbon-radius: 12px;
   --window-radius: var(--oxocarbon-radius);
@@ -57,7 +52,6 @@ popover > contents {
   border-radius: var(--oxocarbon-radius);
   box-shadow: none;
 }
-/* Remove drawn dividers while retaining their spacing. */
 .navigation-sidebar separator, .navigation-sidebar row.separator,
 popover separator, .card separator {
   background: transparent;
@@ -80,8 +74,6 @@ progressbar progress { min-height: 4px; border-radius: 4px; }
   button, entry, .navigation-sidebar row { transition-duration: 220ms; }
 }
 
-/* Context menus (including Ptyxis/VTE) can draw section rules either as
- * GtkSeparator widgets or as borders on list rows. Keep group spacing. */
 popover.menu separator, popover.menu .separator {
   background: transparent;
   border-color: transparent;

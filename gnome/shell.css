@@ -1,9 +1,7 @@
-/* Small Oxocarbon overrides; native focus and accent states are inherited. */
 .popup-menu-content, .quick-settings, .message-list, .datemenu-calendar-column {
   background-color: #262626;
 }
 #overview { background-color: #161616; }
-/* Active quick settings: neutral tiles and accent icons; focus keeps its native ring. */
 .quick-toggle:checked {
   background-color: #393939;
   color: #ffffff;
@@ -24,8 +22,6 @@
   background-color: #484848;
 }
 
-/* Split controls must read as one pill. A bottom inset on just the left
- * button draws an L-shaped edge; keep the active marker on the icon instead. */
 .quick-toggle, .quick-toggle-has-menu {
   min-width: 15em;
   max-width: 15em;
@@ -49,7 +45,6 @@
   background-color: #484848;
   color: #ffffff;
 }
-/* Minimal popovers: separate content by space and surface, without rules. */
 .popup-menu-content, .candidate-popup-content {
   border: none;
 }
@@ -65,7 +60,6 @@
   background-color: transparent;
 }
 
-/* Approved preferences — 2026-10-31: soft geometry, flat surfaces, 220ms. */
 .popup-menu-content, .candidate-popup-content, .quick-settings,
 .datemenu-popover, .switcher-list, .modal-dialog,
 .notification-banner, .message, #dash .dash-background {
@@ -81,14 +75,12 @@
 .quick-toggle-has-menu .quick-toggle-menu-button, .message-media-control {
   transition-duration: 220ms;
 }
-/* Notification treatment is visually quiet. Keep app actions and delivery intact. */
 .notification-banner {
   background-color: #262626;
   border: none;
 }
 .message .message-header { color: #dde1e6; }
 .message .message-action-bin { background-color: transparent; }
-/* The existing native MPRIS card gets a larger real album cover. */
 .media-message .message-box .message-icon {
   icon-size: 68px;
   min-width: 68px;
@@ -96,7 +88,6 @@
   border-radius: 12px !important;
 }
 .media-message .message-icon.message-themed-icon { icon-size: 32px !important; }
-/* A compact OSD, with a thin continuous track and native semantic overdrive. */
 .osd-window {
   border: none;
   border-radius: 12px;
@@ -112,7 +103,6 @@
   -barlevel-active-background-color: -st-accent-color;
 }
 
-/* ArcMenu: dark canvas, lighter search, 12px corners and 16px text. */
 .arcmenu-menu, .arcmenu-menu .arcmenu-search-entry {
   font-size: 16px;
 }

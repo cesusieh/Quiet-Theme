@@ -17,6 +17,6 @@ O `>>` acrescenta o tema ao fim do CSS existente, preservando o que já estiver 
 
 ## Atualizar ou remover
 
-Edite `custom.css` e troque ou apague o bloco que começa em `/* Oxocarbon for Adwaita-for-Steam`. Depois rode de novo `flatpak run io.github.Foldex.AdwSteamGtk --install`. Para desligar de vez, defina `prefs-install-custom-css` como `false`.
+Edite `custom.css` e troque ou apague o bloco `:root` que contém `--oxocarbon-steam-profile`. Depois rode de novo `flatpak run io.github.Foldex.AdwSteamGtk --install`. Para desligar de vez, defina `prefs-install-custom-css` como `false`.
 
 A loja, a comunidade e os perfis são páginas web e têm limites próprios de estilo.
