@@ -1,6 +1,6 @@
 # Quiet Theme — Design Guidelines
 
-**Guide version:** 1.4 · **Updated:** December 1, 2026 · **Status:** approved direction
+**Guide version:** 1.5 · **Updated:** December 1, 2026 · **Status:** approved direction
 
 Quiet Theme creates a dark, simple and readable desktop. Content comes first; surfaces and interaction states provide structure. This document is the authoritative record of design decisions.
 
@@ -70,7 +70,7 @@ Never hardcode blue or cyan to simulate the user's accent. The terminal ANSI blu
 
 Keep errors red and warnings yellow where the application uses those meanings. Do not turn every state blue or gray. Covers, photos, banners, logos and application icons are content; a purple Bazaar banner does not indicate a theme failure.
 
-Terminal palettes are independent of desktop accent colors and CSS. The approved Kitty palette is **Prisma noturno**.
+Terminal palettes are independent of desktop accent colors and CSS. The approved Kitty palette is **Prisma noturno** (`kitty/quiet-prisma.conf`): background `#161616`, foreground `#F4F4F4`, violet `#AB65FF` for cursor, active tab and active border, turquoise `#00E0B8` for selection and links, pink `#FF4FA3` as the third mark. Change its values only through an approved palette decision.
 
 ## 3. Geometry and spacing
 
@@ -188,6 +188,7 @@ These approximate ratios do not validate overlays, images, transparency or deriv
 | `nix/` | Package and Home Manager module for the core; alternative to `install.sh`. |
 | Flatpak (README section) | Read-only access to installed CSS/theme; restart applications; runtimes and app styles can differ. |
 | `steam/` | AdwSteamGtk custom CSS. |
+| `kitty/` | Prisma noturno palette, included from `kitty.conf`. |
 | Icons | Select existing Adwaita; no custom folder pack. |
 
 `install.sh` installs the core: it copies `gtk/` to `~/.local/share/themes/Oxocarbon`, prepends a managed import to `~/.config/gtk-4.0/gtk.css`, sets the GTK 3 theme and dark preference through `gsettings` when available and creates `~/.config/gtk-3.0/settings.ini` only when absent. Uninstall removes only what it created and preserves later user edits.
@@ -202,7 +203,7 @@ Public branding is Quiet Theme. Internal `Oxocarbon` identifiers and installatio
 
 - [agents.md](agents.md): agent instructions.
 - [guidelines.md](guidelines.md): authoritative English design rules, text only.
-- [gtk/](../gtk/): the core theme; [gnome/](../gnome/), [nix/](../nix/) and [steam/](../steam/): optional modules.
+- [gtk/](../gtk/): the core theme; [gnome/](../gnome/), [nix/](../nix/), [steam/](../steam/) and [kitty/](../kitty/): optional modules.
 
 Keep `docs/` limited to these two files. Do not add images, generated documentation or PDFs, and do not write comments in code.
 
