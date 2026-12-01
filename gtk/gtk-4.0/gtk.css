@@ -33,8 +33,8 @@ placessidebar separator {
 }
 
 :root {
-  --oxocarbon-radius: 12px;
-  --window-radius: var(--oxocarbon-radius);
+  --quiet-radius: 12px;
+  --window-radius: var(--quiet-radius);
   --card-shade-color: transparent;
   --popover-shade-color: transparent;
   --headerbar-shade-color: transparent;
@@ -45,11 +45,11 @@ window.csd.dialog, window.csd.dialog:backdrop,
 window.csd.messagedialog, window.csd.messagedialog:backdrop {
   box-shadow: none;
 }
-.card { border-radius: var(--oxocarbon-radius); box-shadow: none; }
+.card { border-radius: var(--quiet-radius); box-shadow: none; }
 popover > contents {
   background-color: var(--popover-bg-color);
   border: none;
-  border-radius: var(--oxocarbon-radius);
+  border-radius: var(--quiet-radius);
   box-shadow: none;
 }
 .navigation-sidebar separator, .navigation-sidebar row.separator,
@@ -67,7 +67,7 @@ button.suggested-action {
   background-color: var(--accent-bg-color);
   color: var(--accent-fg-color);
 }
-entry { border-radius: var(--oxocarbon-radius); }
+entry { border-radius: var(--quiet-radius); }
 progressbar trough { min-height: 4px; border-radius: 4px; }
 progressbar progress { min-height: 4px; border-radius: 4px; }
 @media (prefers-reduced-motion: no-preference) {

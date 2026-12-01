@@ -6,7 +6,7 @@ The project is organized in modules. `gtk/` is the core and is itself the instal
 
 Keep scripts to a minimum. `install.sh` installs the core; `gnome/build.py` exists only because the Shell stylesheet is derived from the installed GNOME Shell. Prefer documented commands in a module README over new scripts. Do not commit generated Shell CSS.
 
-The public name is Quiet Theme. Existing `Oxocarbon` identifiers and installation paths remain for compatibility; do not replace them globally when editing branding.
+The public name is Quiet Theme and the theme identifier is `Quiet` (`~/.local/share/themes/Quiet`, `gtk-theme 'Quiet'`). `Oxocarbon` was the identifier up to 0.2.0; in code it appears only in the install.sh migration and must not be reintroduced elsewhere. Hyprland 0.57+ is configured in Lua (`hyprland.lua`); write Hyprland examples in that syntax.
 
 Do not write comments in code (CSS, shell, Python, Nix); explain behavior in the READMEs or docs/guidelines.md instead. Markers written into user files by install.sh are data, not comments, and must stay.
 
