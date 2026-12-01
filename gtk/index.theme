@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Quiet Theme
+Comment=Quiet dark surfaces for GTK 3 and GTK 4
+
+[X-GNOME-Metatheme]
+GtkTheme=Oxocarbon
+MetacityTheme=Adwaita
