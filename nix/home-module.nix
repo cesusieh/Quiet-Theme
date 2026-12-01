@@ -8,7 +8,7 @@
 let
   cfg = config.quiet.gtk;
   defaultPackage = pkgs.callPackage ./package.nix { };
-  gtk4Css = "${cfg.package}/share/themes/Oxocarbon/gtk-4.0/gtk.css";
+  gtk4Css = "${cfg.package}/share/themes/Quiet/gtk-4.0/gtk.css";
 in
 {
   options.quiet.gtk = {
@@ -42,7 +42,7 @@ in
 
     (lib.mkIf config.gtk.gtk3.enable {
       gtk.gtk3.theme = {
-        name = "Oxocarbon";
+        name = "Quiet";
         package = cfg.package;
       };
     })

@@ -61,10 +61,10 @@
             }
           ];
           replacement = pkgs.runCommand "quiet-gtk-replacement" { } ''
-            mkdir -p "$out/share/themes/Oxocarbon/gtk-3.0"
-            mkdir -p "$out/share/themes/Oxocarbon/gtk-4.0"
-            touch "$out/share/themes/Oxocarbon/gtk-3.0/gtk.css"
-            touch "$out/share/themes/Oxocarbon/gtk-4.0/gtk.css"
+            mkdir -p "$out/share/themes/Quiet/gtk-3.0"
+            mkdir -p "$out/share/themes/Quiet/gtk-4.0"
+            touch "$out/share/themes/Quiet/gtk-3.0/gtk.css"
+            touch "$out/share/themes/Quiet/gtk-4.0/gtk.css"
           '';
           replaced = testHome [
             {
@@ -107,10 +107,10 @@
           home-module = pkgs.runCommand "quiet-home-module-check" { } ''
             ${
               assert enabled.config.gtk.enable;
-              assert enabled.config.gtk.gtk3.theme.name == "Oxocarbon";
+              assert enabled.config.gtk.gtk3.theme.name == "Quiet";
               assert enabled.config.gtk.gtk3.theme.package == gtk;
-              assert containsWithoutContext "${gtk}/share/themes/Oxocarbon/gtk-4.0/gtk.css" enabledCss;
-              assert containsWithoutContext "${gtk}/share/themes/Oxocarbon/gtk-4.0/gtk.css" cssBeforeUserRules;
+              assert containsWithoutContext "${gtk}/share/themes/Quiet/gtk-4.0/gtk.css" enabledCss;
+              assert containsWithoutContext "${gtk}/share/themes/Quiet/gtk-4.0/gtk.css" cssBeforeUserRules;
               assert enabled.config.dconf.settings."org/gnome/desktop/interface".color-scheme == "prefer-dark";
               assert !disabled.config.gtk.enable;
               assert disabled.config.gtk.gtk3.theme == null;
@@ -118,7 +118,7 @@
               assert versionsDisabled.config.gtk.gtk3.theme == null;
               assert versionsDisabled.config.gtk.gtk4.extraCss == "";
               assert replaced.config.gtk.gtk3.theme.package == replacement;
-              assert containsWithoutContext "${replacement}/share/themes/Oxocarbon/gtk-4.0/gtk.css" replacedCss;
+              assert containsWithoutContext "${replacement}/share/themes/Quiet/gtk-4.0/gtk.css" replacedCss;
               assert !gtkDisabledEvaluation.success;
               assert !(lightPreference.config.dconf.settings."org/gnome/desktop/interface" ? color-scheme);
               "touch $out"

@@ -5,7 +5,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "quiet-gtk-theme";
-  version = "0.2.0";
+  version = "0.3.0";
 
   src = lib.fileset.toSource {
     root = ../.;
@@ -21,8 +21,8 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p "$out/share/themes/Oxocarbon"
-    cp -R gtk/. "$out/share/themes/Oxocarbon/"
+    mkdir -p "$out/share/themes/Quiet"
+    cp -R gtk/. "$out/share/themes/Quiet/"
 
     install -Dm644 licenses/MIT "$out/share/licenses/quiet-theme/MIT"
     install -Dm644 licenses/LGPL-2.1 "$out/share/licenses/quiet-theme/LGPL-2.1"
