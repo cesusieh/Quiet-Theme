@@ -2,7 +2,19 @@
 
 *Um tema GTK escuro e tranquilo.*
 
-Superfícies escuras e sólidas, espaçamento confortável e visual plano para GTK 3 e GTK 4/libadwaita. Funciona em qualquer desktop, incluindo Hyprland e GNOME. Versão atual: **0.2.0**.
+Superfícies escuras e sólidas, espaçamento confortável, visual plano e a paleta **Prisma noturno** como cor de destaque, para GTK 3, GTK 4/libadwaita e apps integrados. Funciona em qualquer desktop, incluindo Hyprland e GNOME. Versão atual: **0.3.0**.
+
+## Paleta
+
+| Papel | Cor | Uso |
+| --- | --- | --- |
+| Destaque | `#AB65FF` | Botões principais, switches, caixas marcadas, progresso, seleção de texto, cursor e bordas ativas. |
+| Texto sobre o destaque | `#161616` | Rótulos dentro de botões e preenchimentos violeta. |
+| Destaque como texto | `#CB9BFF` | Links, ícones e texto de destaque sobre as superfícies. |
+| Secundária | `#00E0B8` | Seleção e links no terminal. |
+| Terciária | `#FF4FA3` | Marcações no terminal. |
+
+O destaque é fixo: o tema não segue mais a cor de destaque do sistema.
 
 ## Estrutura
 
@@ -13,6 +25,7 @@ Superfícies escuras e sólidas, espaçamento confortável e visual plano para G
 | [`nix/`](nix/README.md) | Pacote e módulo do Home Manager (alternativa ao `install.sh`). | Não |
 | [`steam/`](steam/README.md) | CSS para a Steam via AdwSteamGtk. | Não |
 | [`kitty/`](kitty/README.md) | Paleta Prisma noturno para o terminal Kitty. | Não |
+| [`hyprland/`](hyprland/README.md) | Bordas e cantos das janelas no Hyprland. | Não |
 
 Também há `docs/` (diretrizes de design) e `licenses/`.
 
@@ -36,8 +49,7 @@ Quem instalou com a versão 0.1.0 (scripts em Python) precisa remover a instala�
 ## No Hyprland
 
 - **Modo escuro no libadwaita:** os apps leem a preferência pelo portal de configurações. O `xdg-desktop-portal-hyprland` não oferece essa interface; instale também o `xdg-desktop-portal-gtk`.
-- **Cantos:** as janelas GTK usam raio de 12 px. Use o mesmo valor em `decoration { rounding = 12 }` para os cantos baterem.
-- **Cor de destaque:** o libadwaita lê o destaque pelo mesmo portal; quando nenhum portal informa, usa o azul padrão.
+- **Bordas:** o módulo [`hyprland/`](hyprland/README.md) aplica a borda violeta e o raio de 12 px.
 
 ## Apps Flatpak
 
@@ -56,7 +68,7 @@ Para desfazer, apague essa linha de `~/.config/gtk-3.0/gtk.css` e as três entra
 
 ## Design
 
-O fundo compartilhado usa `#161616`; cabeçalhos e menus usam `#262626`; cartões e seleções neutras usam `#393939`. A maioria dos cantos tem raio de 12 px. Os controles acompanham a cor de destaque do sistema; cores semânticas e imagens dos aplicativos preservam seu significado. Detalhes nas [diretrizes em inglês](docs/guidelines.md). Instruções para agentes: [docs/agents.md](docs/agents.md).
+O fundo compartilhado usa `#161616`; cabeçalhos e menus usam `#262626`; cartões e seleções neutras usam `#393939`. A maioria dos cantos tem raio de 12 px. Os controles usam o destaque violeta da paleta; cores semânticas e imagens dos aplicativos preservam seu significado. Detalhes nas [diretrizes em inglês](docs/guidelines.md). Instruções para agentes: [docs/agents.md](docs/agents.md).
 
 O nome público é **Quiet Theme**; o identificador interno `Oxocarbon` continua por compatibilidade com instalações anteriores.
 

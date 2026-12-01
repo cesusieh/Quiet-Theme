@@ -1,6 +1,6 @@
 # Módulo Kitty
 
-Opcional. Paleta **Prisma noturno** para o terminal [Kitty](https://sw.kovidgoyal.net/kitty/conf/), sobre as mesmas superfícies do tema: fundo `#161616`, texto `#F4F4F4` e acentos violeta `#AB65FF`, turquesa `#00E0B8` e rosa `#FF4FA3`.
+Opcional. A paleta **Prisma noturno** do tema aplicada ao terminal [Kitty](https://sw.kovidgoyal.net/kitty/conf/), sobre as mesmas superfícies do tema: fundo `#161616`, texto `#F4F4F4` e acentos violeta `#AB65FF`, turquesa `#00E0B8` e rosa `#FF4FA3`.
 
 `quiet-prisma.conf` define texto, fundo, cursor, seleção, links, bordas, abas, marcações e as 16 cores ANSI. As cores 16–255 seguem a tabela padrão do Kitty.
 

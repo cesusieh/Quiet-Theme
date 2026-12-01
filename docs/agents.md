@@ -2,7 +2,7 @@
 
 Read `docs/guidelines.md` before visual changes. It is the sole source of approved design decisions; no source preferences file is used.
 
-The project is organized in modules. `gtk/` is the core and is itself the installable theme folder (`index.theme`, `gtk-3.0/`, `gtk-4.0/`); edit it directly, there is no build step. Optional modules live in their own folders, each with a README: `gnome/` (GNOME Shell stylesheet and its generator), `nix/` (package and Home Manager module), `steam/` and `kitty/` (Prisma noturno terminal palette). Flatpak setup is a README section, not a module. The core must keep working without any optional module, on any desktop (Hyprland included).
+The project is organized in modules. `gtk/` is the core and is itself the installable theme folder (`index.theme`, `gtk-3.0/`, `gtk-4.0/`); edit it directly, there is no build step. Optional modules live in their own folders, each with a README: `gnome/` (GNOME Shell stylesheet and its generator), `nix/` (package and Home Manager module), `steam/`, `kitty/` and `hyprland/`. Every module uses the Prisma noturno palette defined in docs/guidelines.md section 2.1; change a palette value there and in every module at once. Flatpak setup is a README section, not a module. The core must keep working without any optional module, on any desktop (Hyprland included).
 
 Keep scripts to a minimum. `install.sh` installs the core; `gnome/build.py` exists only because the Shell stylesheet is derived from the installed GNOME Shell. Prefer documented commands in a module README over new scripts. Do not commit generated Shell CSS.
 
