@@ -1,6 +1,6 @@
 # Módulo Steam
 
-Opcional. Aplica as superfícies e o destaque violeta do Quiet na Steam pelo mecanismo Custom CSS do [AdwSteamGtk](https://github.com/Foldex/AdwSteamGtk/wiki/Custom-CSS), sobre o [Adwaita for Steam](https://github.com/tkashkin/Adwaita-for-Steam). Funciona em qualquer desktop. As superfícies foram verificadas com o AdwSteamGtk 0.9.0 (Flatpak); o destaque violeta ainda não foi testado na Steam.
+Opcional. Aplica as superfícies Quiet na Steam pelo mecanismo Custom CSS do [AdwSteamGtk](https://github.com/Foldex/AdwSteamGtk/wiki/Custom-CSS), sobre o [Adwaita for Steam](https://github.com/tkashkin/Adwaita-for-Steam). Funciona em qualquer desktop. Verificado com AdwSteamGtk 0.9.0 (Flatpak).
 
 ## Ativar
 
