@@ -49,7 +49,6 @@ in
 
     (lib.mkIf config.gtk.gtk4.enable {
       gtk.gtk4.extraCss = lib.mkBefore ''
-        /* Quiet Theme: managed import */
         @import url("file://${gtk4Css}");
       '';
     })

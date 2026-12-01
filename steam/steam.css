@@ -1,5 +1,3 @@
-/* Oxocarbon for Adwaita-for-Steam / AdwSteamGtk 0.9.
- * Surfaces only: system accent and semantic colors remain upstream-owned. */
 :root {
   --oxocarbon-steam-profile: 1;
   --adw-window-bg: #161616;

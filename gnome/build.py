@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""Generate the Quiet GNOME Shell stylesheet from the locally installed Shell 50.
-
-The output depends on the installed GNOME Shell resource, so it is generated on
-the target desktop instead of being committed. By default it is written next to
-the installed GTK core: ~/.local/share/themes/Oxocarbon/gnome-shell/.
-"""
 
 import argparse
 import os
@@ -20,13 +14,11 @@ RESOURCE = "/usr/share/gnome-shell/gnome-shell-theme.gresource"
 
 
 def neutral(match):
-    """Neutralize the slightly violet Adwaita grays; keep semantic colors."""
     value = match.group(0)
     rgb = tuple(int(value[i : i + 2], 16) for i in (1, 3, 5))
     if max(rgb) - min(rgb) > 12 or max(rgb) > 180:
         return value
     light = sum(rgb) / 3
-    # Secondary text must retain its luminance, rather than becoming a surface.
     if light >= 96:
         channel = round(light)
         return f"#{channel:02x}{channel:02x}{channel:02x}"
@@ -45,7 +37,7 @@ def rgba_neutral(match):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser()
     parser.add_argument(
         "--output",
         type=Path,
@@ -67,18 +59,14 @@ def main():
 
     css = re.sub(r"#[0-9a-fA-F]{6}\b", neutral, css)
     css = re.sub(r"rgba\((\d+),\s*(\d+),\s*(\d+),", rgba_neutral, css)
-    # Keep upstream resource:// URLs: the matching installed Shell owns assets.
     css += "\n" + (HERE / "shell.css").read_text()
-    # Normalize only radius declarations: padding, sizes and circles stay intact.
     css = re.sub(
         r"(\bborder-radius\s*:\s*)([^;}]+)",
         lambda m: m[1] + re.sub(r"\b16px\b", "12px", m[2]),
         css,
     )
-    # The top bar keeps its upstream base style, outside Quiet recoloring.
-    css += "\n/* Native GNOME panel appearance */\n" + native_panel + "\n"
+    css += "\n" + native_panel + "\n"
 
-    # Sanity checks formerly in validate.py.
     assert "-st-accent-color" in css and "-st-accent-fg-color" in css
     for uri in re.findall(r'url\("resource://([^"]+)"\)', css):
         assert resource.lookup_data(uri, 0).get_size() > 0, uri

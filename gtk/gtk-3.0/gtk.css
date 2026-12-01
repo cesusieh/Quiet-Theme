@@ -1,4 +1,3 @@
-/* Layer over the installed Adwaita dark theme; keep native widget behavior. */
 @import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
 @define-color theme_bg_color #161616;
 @define-color theme_fg_color #ffffff;
@@ -19,7 +18,6 @@ button:not(.suggested-action):not(.destructive-action):not(:checked):not(:disabl
 button:hover:not(.suggested-action):not(.destructive-action):not(:checked) { background-color: #484848; }
 .view:selected, .view:selected:focus, textview text selection { background-color: @theme_selected_bg_color; color: @theme_selected_fg_color; }
 
-/* Approved flat, neutral interaction treatment. */
 window.csd, window.csd:backdrop, decoration, decoration:backdrop,
 .card, popover, popover.background { box-shadow: none; }
 decoration { border-radius: 12px 12px 0 0; }

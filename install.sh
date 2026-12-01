@@ -1,7 +1,4 @@
 #!/bin/sh
-# Quiet Theme: install or remove the GTK core for the current user.
-# Works on any Wayland/X11 session (Hyprland, GNOME, others).
-# Usage: sh install.sh [install|uninstall]
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -36,13 +33,11 @@ install_theme() {
         die "$GTK4_CSS is a symlink (Home Manager?). Use the Nix module instead: nix/README.md"
     fi
 
-    # 1. Theme files (GTK 3 theme + GTK 4 stylesheet).
     rm -rf "$THEME"
     mkdir -p "$THEME"
     cp -R "$ROOT/gtk/." "$THEME/"
     : >"$MARKER"
 
-    # 2. GTK 4/libadwaita ignores gtk-theme: import the surfaces in the user CSS.
     mkdir -p "$(dirname "$GTK4_CSS")"
     touch "$GTK4_CSS"
     if ! grep -qF "$IMPORT_MARK" "$GTK4_CSS"; then
@@ -56,8 +51,6 @@ install_theme() {
         rm -f "$tmp"
     fi
 
-    # 3. GTK 3 theme and dark preference. gsettings needs a running dconf;
-    #    settings.ini is the fallback when no settings daemon is available.
     if has_gsettings; then
         gsettings set org.gnome.desktop.interface gtk-theme 'Oxocarbon'
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
@@ -79,7 +72,6 @@ uninstall_theme() {
 
     if [ -f "$GTK4_CSS" ] && [ ! -L "$GTK4_CSS" ]; then
         tmp=$(mktemp)
-        # Drop the marker line and the @import line right after it.
         awk -v mark="$IMPORT_MARK" '
             $0 == mark { skip = 1; next }
             skip == 1 { skip = 0; if ($0 ~ /^@import url\(/) next }
