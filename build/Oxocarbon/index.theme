@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=X-GNOME-Metatheme
-Name=Quiet Theme
-Comment=Quiet dark surfaces, native GNOME accents
-
-[X-GNOME-Metatheme]
-GtkTheme=Oxocarbon
-MetacityTheme=Adwaita
