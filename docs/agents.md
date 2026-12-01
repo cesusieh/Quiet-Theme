@@ -10,7 +10,7 @@ The public name is Quiet Theme. Existing `Oxocarbon` identifiers and installatio
 
 Do not write comments in code (CSS, shell, Python, Nix); explain behavior in the READMEs or docs/guidelines.md instead. Markers written into user files by install.sh are data, not comments, and must stay.
 
-Do not add images, generated documentation or PDFs. The Prisma noturno palette for non-GTK apps lives only in docs/guidelines.md section 2.5; do not apply it to GTK, Steam or GNOME Shell and do not add per-app configuration files for it. Keep README.md and module READMEs in Portuguese; maintain docs/agents.md and docs/guidelines.md in English.
+Do not add images, generated documentation or PDFs. The Frio luminoso palette for non-GTK apps lives only in docs/guidelines.md section 2.5; do not apply it to GTK, Steam or GNOME Shell and do not add per-app configuration files for it. Keep README.md and module READMEs in Portuguese; maintain docs/agents.md and docs/guidelines.md in English.
 
 Run commands from the repository root. Keep only README.md, install.sh and the Nix entrypoints flake.nix and flake.lock as visible root files; project licenses belong in licenses/. docs/ contains only agents.md and guidelines.md.
 
