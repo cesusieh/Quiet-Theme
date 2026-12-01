@@ -1,6 +1,6 @@
 # Quiet Theme — Design Guidelines
 
-**Guide version:** 2.0 · **Updated:** December 1, 2026 · **Status:** approved direction
+**Guide version:** 1.5 · **Updated:** December 1, 2026 · **Status:** approved direction
 
 Quiet Theme creates a dark, simple and readable desktop. Content comes first; surfaces and interaction states provide structure. This document is the authoritative record of design decisions.
 
@@ -8,7 +8,7 @@ Quiet Theme creates a dark, simple and readable desktop. Content comes first; su
 
 Use a shared dark canvas, comfortable density, solid surfaces, soft corners and flat styling. Separate areas through fill, spacing and position. Remove decorative separators, borders, shadows, transparency and blur while preserving functional indicators.
 
-Use the system typeface and the complete Adwaita icon set. Keep the native GNOME top bar. Notifications should be visually quiet, the OSD compact and the native media cover larger. Use 220 ms as the reference for gentle transitions. The accent is the fixed Prisma noturno violet, not the system accent. Preserve the user's wallpaper and accessibility settings.
+Use the system typeface and the complete Adwaita icon set. Keep the native GNOME top bar. Notifications should be visually quiet, the OSD compact and the native media cover larger. Use 220 ms as the reference for gentle transitions. Preserve the user's accent color, wallpaper and accessibility settings.
 
 These rules include all approved choices and subsequent corrections. There is no separate preferences file or form to consult. Implement the current rules directly; do not restore earlier floating-panel or gray-folder proposals.
 
@@ -32,11 +32,7 @@ For agents:
 | `text-primary` | `#FFFFFF` | Main content, headings and actions. |
 | `text-secondary` | `#DDE1E6` | Descriptions, supporting information and secondary icons. |
 | `text-disabled` | `#6F6F6F` | Unavailable elements; never essential active text. |
-| `accent` | `#AB65FF` | Prisma noturno violet: primary actions, switches, checks, progress, text selection, cursor and active borders. |
-| `accent-fg` | `#161616` | Text and icons on `accent` fills (5.20:1). White on `accent` is only 3.48:1; never use it. |
-| `accent-text` | `#CB9BFF` | Accent used as text, links and icons on surfaces (8.33:1 on canvas, 5.32:1 on `surface-raised`). |
-| `secondary` | `#00E0B8` | Turquoise: terminal selection and links; Hyprland gradient option. |
-| `tertiary` | `#FF4FA3` | Pink: terminal marks. |
+| `accent` | Dynamic | The system accent color (GNOME Appearance or the settings portal). |
 | `semantic` | Application native | Error, warning, success and other meaningful states. |
 
 Tokens describe roles. Native opacity and derived colors may remain appropriate for particular states.
@@ -49,7 +45,7 @@ Do not brighten an entire window to `#393939` or invent a different background f
 
 ### 2.3 Accent color
 
-The accent is fixed to the Prisma noturno palette in every module: GTK 4 sets `--accent-bg-color`, `--accent-fg-color` and `--accent-color`; GTK 3 overrides the accent-colored Adwaita widgets; Steam sets `--adw-system-accent`, `--adw-accent-bg`, `--adw-accent-fg` and `--adw-accent`; Kitty and Hyprland use the same values. Preserve visible keyboard focus. File and row selection stays neutral at `#393939`, with focus indicated separately; text selection uses `accent`.
+Use native accent background/foreground pairs for primary actions and active switches. Preserve visible keyboard focus. Active icons on neutral surfaces may use the native derived accent for contrast. File and row selection stays neutral at `#393939`, with focus indicated separately.
 
 The volume OSD uses the **direct accent color**, without mixing it with white:
 
@@ -68,13 +64,64 @@ button.suggested-action {
 }
 ```
 
-Use `accent-text`, not `accent`, wherever the accent is text or a thin icon on a surface. Do not introduce accent colors outside the palette. See the [libadwaita CSS variables reference](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html).
+Never hardcode blue or cyan to simulate the user's accent. Terminal ANSI colors (section 2.5) are independent of GNOME preferences. Native lighter text or focus colors are functional derivatives, not extra decorative accents. See the [libadwaita CSS variables reference](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html).
 
 ### 2.4 Semantic colors and content
 
 Keep errors red and warnings yellow where the application uses those meanings. Do not turn every state blue or gray. Covers, photos, banners, logos and application icons are content; a purple Bazaar banner does not indicate a theme failure.
 
-The Kitty palette is **Prisma noturno** (`kitty/quiet-prisma.conf`): background `#161616`, foreground `#F4F4F4`, violet `#AB65FF` for cursor, active tab and active border, turquoise `#00E0B8` for selection and links, pink `#FF4FA3` as the third mark. Change its values only through an approved palette decision.
+Terminal and other non-GTK palettes are independent of desktop accent colors and CSS; use section 2.5.
+
+### 2.5 Prisma noturno palette for non-GTK apps
+
+**Prisma noturno** is the approved palette for apps that need colors of their own outside GTK, such as the terminal or compositor borders. It is a reference, not part of the theme: GTK 3, GTK 4, Steam and GNOME Shell keep the system accent and never use these colors. The repository ships no per-app files for it; configure each app in the user's own dotfiles from this table.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `prisma-violet` | `#AB65FF` | Primary accent: cursor, active tab, active border, first mark. |
+| `prisma-violet-text` | `#CB9BFF` | Violet as text or thin icons on `canvas`, `surface` or `surface-raised`. |
+| `prisma-turquoise` | `#00E0B8` | Secondary accent: selection and links. |
+| `prisma-pink` | `#FF4FA3` | Tertiary accent: third mark or rare highlights. |
+| `prisma-fg` | `#F4F4F4` | Terminal foreground. |
+| `prisma-on-accent` | `#161616` | Text on any Prisma fill. White on violet is 3.48:1; never use it. |
+
+Backgrounds and neutral layers reuse section 2.1: `canvas` `#161616`, `surface` `#262626`, `surface-raised` `#393939`.
+
+Contrast on `canvas`: violet 5.20:1, violet-text 8.33:1, turquoise 10.65:1, pink 5.95:1. Use `prisma-violet-text`, not `prisma-violet`, for text on `surface-raised` (violet is only 3.32:1 there).
+
+#### Kitty
+
+| Option | Value |
+| --- | --- |
+| `foreground` / `background` | `#F4F4F4` / `#161616` |
+| `cursor` / `cursor_text_color` | `#AB65FF` / `#161616` |
+| `selection_foreground` / `selection_background` | `#161616` / `#00E0B8` |
+| `url_color` | `#00E0B8` |
+| `active_border_color` / `inactive_border_color` | `#AB65FF` / `#393939` |
+| `bell_border_color` / `visual_bell_color` | `#FFC247` / `#514124` |
+| `active_tab_foreground` / `active_tab_background` | `#161616` / `#AB65FF` |
+| `inactive_tab_foreground` / `inactive_tab_background` | `#B8BDC2` / `#262626` |
+| `tab_bar_background` / `tab_bar_margin_color` | `#161616` / `#161616` |
+| `mark1_foreground` / `mark1_background` | `#161616` / `#AB65FF` |
+| `mark2_foreground` / `mark2_background` | `#161616` / `#00E0B8` |
+| `mark3_foreground` / `mark3_background` | `#161616` / `#FF4FA3` |
+
+| ANSI | Normal (`color0`–`color7`) | Bright (`color8`–`color15`) |
+| --- | --- | --- |
+| Black | `#707070` | `#9C9C9C` |
+| Red | `#FF5F88` | `#FF8AA9` |
+| Green | `#00D9A8` | `#73EFCB` |
+| Yellow | `#F7C867` | `#FFE29B` |
+| Blue | `#8E8BFF` | `#B5B1FF` |
+| Magenta | `#AB65FF` | `#CB9BFF` |
+| Cyan | `#35DAE6` | `#86EEF1` |
+| White | `#D7DCE0` | `#F4F4F4` |
+
+Colors 16–255 keep Kitty's default table.
+
+#### Hyprland
+
+Active border `#AB65FF`, inactive border `#393939`, `decoration:rounding = 12` to match GTK windows. A violet-to-turquoise gradient (`rgb(ab65ff) rgb(00e0b8) 45deg`) is an approved option for the active border.
 
 ## 3. Geometry and spacing
 
@@ -163,7 +210,7 @@ ArcMenu is an approved typography exception: **16 px** for menu and search text.
 
 Use `steam/steam.css` through AdwSteamGtk over Adwaita for Steam; desktop GTK CSS does not replace this integration. Use the same canvas, surface and card colors with 12 px corners. Remove decorative shadows/outlines through base-theme tokens while preserving focus, semantic colors, artwork and game content.
 
-Preserve existing AdwSteamGtk options and custom CSS: append the Quiet block instead of replacing the file. The Quiet block fixes the Prisma noturno accent, so AdwSteamGtk's automatic accent no longer applies. Integration was checked with AdwSteamGtk 0.9.0. Library, chat and overlay are covered by the base mechanism; store, community and profile web pages have separate limits. See [Adwaita for Steam](https://github.com/tkashkin/Adwaita-for-Steam).
+Preserve existing AdwSteamGtk options and custom CSS: append the Quiet block instead of replacing the file. Its installer resolves the automatic accent color; reapply after changing the accent. Do not promise live synchronization. Integration was checked with AdwSteamGtk 0.9.0. Library, chat and overlay are covered by the base mechanism; store, community and profile web pages have separate limits. See [Adwaita for Steam](https://github.com/tkashkin/Adwaita-for-Steam).
 
 Let the user restart Steam; never stop games or sessions automatically.
 
@@ -188,19 +235,17 @@ These approximate ratios do not validate overlays, images, transparency or deriv
 | Module | Scope and limits |
 | --- | --- |
 | `gtk/` (core) | GTK 3 overlay on Adwaita dark and GTK 4/libadwaita surface tokens. Works on any desktop; applications may override styles. |
-| `gnome/` | Shell menu, notification and OSD CSS generated from the installed GNOME Shell 50.x; native panel base preserved. The Shell still follows the system accent; it is not yet integrated with the palette. |
+| `gnome/` | Shell menu, notification and OSD CSS generated from the installed GNOME Shell 50.x; native panel base preserved. |
 | `nix/` | Package and Home Manager module for the core; alternative to `install.sh`. |
 | Flatpak (README section) | Read-only access to installed CSS/theme; restart applications; runtimes and app styles can differ. |
 | `steam/` | AdwSteamGtk custom CSS. |
-| `kitty/` | Prisma noturno palette, included from `kitty.conf`. |
-| `hyprland/` | Active/inactive border colors and 12 px rounding, sourced from `hyprland.conf`. |
 | Icons | Select existing Adwaita; no custom folder pack. |
 
 `install.sh` installs the core: it copies `gtk/` to `~/.local/share/themes/Oxocarbon`, prepends a managed import to `~/.config/gtk-4.0/gtk.css`, sets the GTK 3 theme and dark preference through `gsettings` when available and creates `~/.config/gtk-3.0/settings.ini` only when absent. Uninstall removes only what it created and preserves later user edits.
 
-GNOME extension settings (ArcMenu theme override, Rounded Window Corners at 12 px with zero shadow opacity and border width) are documented commands in `gnome/README.md`, not an automatic helper. Never install extensions automatically. Preserve wallpaper, fonts, reduced motion, sounds and Do Not Disturb.
+GNOME extension settings (ArcMenu theme override, Rounded Window Corners at 12 px with zero shadow opacity and border width) are documented commands in `gnome/README.md`, not an automatic helper. Never install extensions automatically. Preserve accent color, wallpaper, fonts, reduced motion, sounds and Do Not Disturb.
 
-On Hyprland, libadwaita reads the dark preference through the settings portal: `xdg-desktop-portal-gtk` must run next to `xdg-desktop-portal-hyprland`. The `hyprland/` module matches `decoration:rounding` to the 12 px window radius.
+On Hyprland, libadwaita reads the dark preference and accent through the settings portal: `xdg-desktop-portal-gtk` must run next to `xdg-desktop-portal-hyprland`. Match `decoration:rounding` to the 12 px window radius.
 
 Public branding is Quiet Theme. Internal `Oxocarbon` identifiers and installation paths remain compatible with existing installations. Do not rename them globally.
 
@@ -208,7 +253,7 @@ Public branding is Quiet Theme. Internal `Oxocarbon` identifiers and installatio
 
 - [agents.md](agents.md): agent instructions.
 - [guidelines.md](guidelines.md): authoritative English design rules, text only.
-- [gtk/](../gtk/): the core theme; [gnome/](../gnome/), [nix/](../nix/), [steam/](../steam/), [kitty/](../kitty/) and [hyprland/](../hyprland/): optional modules.
+- [gtk/](../gtk/): the core theme; [gnome/](../gnome/), [nix/](../nix/) and [steam/](../steam/): optional modules.
 
 Keep `docs/` limited to these two files. Do not add images, generated documentation or PDFs, and do not write comments in code.
 
@@ -224,7 +269,7 @@ nix flake check                          # Nix module only
 ## 10. Delivery review
 
 - Keep the shared `#161616` canvas and clear surface roles.
-- Check the Prisma noturno accent in every module, `accent-fg` on fills, `accent-text` on surfaces and semantic colors.
+- Check dynamic accents, direct volume fill and semantic colors.
 - Keep solid, flat styling without decorative separators.
 - Verify focus, text, selection, disabled states and actions.
 - Check Portuguese strings, enlarged text, keyboard use, high contrast and reduced motion.
