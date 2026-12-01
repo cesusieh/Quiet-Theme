@@ -1,6 +1,6 @@
 # Quiet Theme — Design Guidelines
 
-**Guide version:** 1.6 · **Updated:** December 1, 2026 · **Status:** approved direction
+**Guide version:** 1.7 · **Updated:** December 1, 2026 · **Status:** approved direction
 
 Quiet Theme creates a dark, simple and readable desktop. Content comes first; surfaces and interaction states provide structure. This document is the authoritative record of design decisions.
 
@@ -125,7 +125,23 @@ Colors 16–255 keep Kitty's default table. Red, yellow, cyan, black and white c
 
 #### Hyprland
 
-Active border `#B084FF`, inactive border `#393939`, `decoration:rounding = 12` to match GTK windows. A purple-to-blue gradient (`rgb(b084ff) rgb(27b4ff) 45deg`) is an approved option for the active border.
+Hyprland 0.57+ is configured in Lua (`~/.config/hypr/hyprland.lua`). Active border `#B084FF`, inactive border `#393939`, rounding 12 to match GTK windows:
+
+```lua
+hl.config({
+    general = {
+        col = {
+            active_border   = "rgba(b084ffff)",
+            inactive_border = "rgba(393939ff)",
+        },
+    },
+    decoration = {
+        rounding = 12,
+    },
+})
+```
+
+A purple-to-blue gradient is an approved option for the active border: `active_border = { colors = {"rgba(b084ffff)", "rgba(27b4ffff)"}, angle = 45 }`.
 
 ## 3. Geometry and spacing
 
@@ -133,7 +149,7 @@ Active border `#B084FF`, inactive border `#393939`, `decoration:rounding = 12` t
 
 | Component | Radius |
 | --- | --- |
-| GTK windows, the GNOME window-corner extension and Hyprland `decoration:rounding` | 12 px. |
+| GTK windows, the GNOME window-corner extension and Hyprland `decoration.rounding` | 12 px. |
 | Main Shell menus and quick settings | 24 px. |
 | GTK popovers | 12 px. |
 | Cards, notifications, Shell dialogs and OSD | 12 px. |
@@ -245,13 +261,13 @@ These approximate ratios do not validate overlays, images, transparency or deriv
 | `steam/` | AdwSteamGtk custom CSS. |
 | Icons | Select existing Adwaita; no custom folder pack. |
 
-`install.sh` installs the core: it copies `gtk/` to `~/.local/share/themes/Oxocarbon`, prepends a managed import to `~/.config/gtk-4.0/gtk.css`, sets the GTK 3 theme and dark preference through `gsettings` when available and creates `~/.config/gtk-3.0/settings.ini` only when absent. Uninstall removes only what it created and preserves later user edits.
+`install.sh` installs the core: it copies `gtk/` to `~/.local/share/themes/Quiet`, prepends a managed import to `~/.config/gtk-4.0/gtk.css`, sets the GTK 3 theme and dark preference through `gsettings` when available and creates `~/.config/gtk-3.0/settings.ini` only when absent. Uninstall removes only what it created and preserves later user edits. Installing over a 0.2.0 installation (theme id `Oxocarbon`) migrates it automatically.
 
 GNOME extension settings (ArcMenu theme override, Rounded Window Corners at 12 px with zero shadow opacity and border width) are documented commands in `gnome/README.md`, not an automatic helper. Never install extensions automatically. Preserve accent color, wallpaper, fonts, reduced motion, sounds and Do Not Disturb.
 
-On Hyprland, libadwaita reads the dark preference and accent through the settings portal: `xdg-desktop-portal-gtk` must run next to `xdg-desktop-portal-hyprland`. Match `decoration:rounding` to the 12 px window radius.
+On Hyprland, libadwaita reads the dark preference and accent through the settings portal: `xdg-desktop-portal-gtk` must run next to `xdg-desktop-portal-hyprland`. Match `decoration.rounding` in `hyprland.lua` to the 12 px window radius.
 
-Public branding is Quiet Theme. Internal `Oxocarbon` identifiers and installation paths remain compatible with existing installations. Do not rename them globally.
+Public branding and the theme identifier are both Quiet. `Oxocarbon`, the identifier up to 0.2.0, survives only in the install.sh migration.
 
 ## 9. Project documents and maintenance
 
