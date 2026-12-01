@@ -1,6 +1,6 @@
 # Quiet Theme — Design Guidelines
 
-**Guide version:** 1.2 · **Updated:** October 31, 2026 · **Status:** approved direction
+**Guide version:** 1.3 · **Updated:** December 1, 2026 · **Status:** approved direction
 
 Quiet Theme creates a dark, simple and readable desktop. Content comes first; surfaces and interaction states provide structure. This document is the authoritative record of design decisions. The Portuguese illustrated edition is [guidelines.html](guidelines.html).
 
@@ -32,7 +32,7 @@ For agents:
 | `text-primary` | `#FFFFFF` | Main content, headings and actions. |
 | `text-secondary` | `#DDE1E6` | Descriptions, supporting information and secondary icons. |
 | `text-disabled` | `#6F6F6F` | Unavailable elements; never essential active text. |
-| `accent` | Dynamic | The GNOME Appearance accent color. |
+| `accent` | Dynamic | The system accent color (GNOME Appearance or the settings portal). |
 | `semantic` | Application native | Error, warning, success and other meaningful states. |
 
 Tokens describe roles. Native opacity and derived colors may remain appropriate for particular states.
@@ -70,7 +70,7 @@ Never hardcode blue or cyan to simulate the user's accent. The terminal ANSI blu
 
 Keep errors red and warnings yellow where the application uses those meanings. Do not turn every state blue or gray. Covers, photos, banners, logos and application icons are content; a purple Bazaar banner does not indicate a theme failure.
 
-Ptyxis uses its built-in **Oxocarbon Dark** palette. Keep terminal ANSI colors independent of desktop accent colors and CSS.
+Terminal palettes are independent of desktop accent colors and CSS. The approved Kitty palette is **Prisma noturno**.
 
 ## 3. Geometry and spacing
 
@@ -78,7 +78,7 @@ Ptyxis uses its built-in **Oxocarbon Dark** palette. Keep terminal ANSI colors i
 
 | Component | Radius |
 | --- | --- |
-| GTK windows and the existing window-corner extension | 12 px. |
+| GTK windows, the GNOME window-corner extension and Hyprland `decoration:rounding` | 12 px. |
 | Main Shell menus and quick settings | 24 px. |
 | GTK popovers | 12 px. |
 | Cards, notifications, Shell dialogs and OSD | 12 px. |
@@ -106,6 +106,8 @@ Use **Adwaita in full**, including folders and symbolic icons. Do not install pr
 The brand mark is a soft-cornered square frame rotated exactly **45°**, forming a symmetrical upright diamond. Align its vertices to the horizontal and vertical axes. The document reference is 24 × 24 px, a 4 px stroke and a 5 px corner radius. Vertically center the mark beside the project name. This geometry is independent of control radius tokens.
 
 ## 5. Components
+
+Sections 5.1, 5.2, 5.5–5.7 and 5.11 apply only to the optional GNOME module (`gnome/`).
 
 ### 5.1 Top bar
 
@@ -155,11 +157,11 @@ ArcMenu is an approved typography exception: **16 px** for menu and search text.
 
 ### 5.12 Steam / AdwSteamGtk
 
-Use `src/steam.css` through AdwSteamGtk over Adwaita for Steam; desktop GTK CSS does not replace this integration. Use the same canvas, surface and card colors with 12 px corners. Remove decorative shadows/outlines through base-theme tokens while preserving focus, semantic colors, artwork and game content.
+Use `steam/steam.css` through AdwSteamGtk over Adwaita for Steam; desktop GTK CSS does not replace this integration. Use the same canvas, surface and card colors with 12 px corners. Remove decorative shadows/outlines through base-theme tokens while preserving focus, semantic colors, artwork and game content.
 
-Preserve existing AdwSteamGtk options. Its installer resolves the automatic accent color; reapply after changing the GNOME accent. Do not promise live synchronization. Integration was checked with AdwSteamGtk 0.9.0 and locally installed variables. Library, chat and overlay are covered by the base mechanism; store, community and profile web pages have separate limits. See [Adwaita for Steam](https://github.com/tkashkin/Adwaita-for-Steam).
+Preserve existing AdwSteamGtk options and custom CSS: append the Quiet block instead of replacing the file. Its installer resolves the automatic accent color; reapply after changing the accent. Do not promise live synchronization. Integration was checked with AdwSteamGtk 0.9.0. Library, chat and overlay are covered by the base mechanism; store, community and profile web pages have separate limits. See [Adwaita for Steam](https://github.com/tkashkin/Adwaita-for-Steam).
 
-`scripts/steam.py` backs up, updates and restores the managed CSS. Let the user restart Steam; never stop games or sessions automatically.
+Let the user restart Steam; never stop games or sessions automatically.
 
 ## 6. Motion
 
@@ -179,20 +181,22 @@ These approximate ratios do not validate overlays, images, transparency or deriv
 
 ## 8. Implementation and installation policy
 
-| Layer | Scope and limits |
+| Module | Scope and limits |
 | --- | --- |
-| GNOME Shell | Menu, notification and OSD CSS; native panel base preserved. Layout/behavior may depend on extensions. |
-| GTK 3 | An overlay on Adwaita dark; accent integration differs from libadwaita. |
-| GTK 4/libadwaita | Surface tokens and component adjustments; applications may override styles. |
-| Flatpak GTK | Read-only access to installed CSS/theme; restart applications; runtimes and app styles can differ. |
+| `gtk/` (core) | GTK 3 overlay on Adwaita dark and GTK 4/libadwaita surface tokens. Works on any desktop; applications may override styles. |
+| `gnome/` | Shell menu, notification and OSD CSS generated from the installed GNOME Shell 50.x; native panel base preserved. |
+| `nix/` | Package and Home Manager module for the core; alternative to `install.sh`. |
+| `flatpak/` | Read-only access to installed CSS/theme; restart applications; runtimes and app styles can differ. |
+| `steam/` | AdwSteamGtk custom CSS. |
 | Icons | Select existing Adwaita; no custom folder pack. |
-| Existing extensions | Configure compatible corners/shadows without installing extensions or redesigning the panel. |
 
-The reversible settings helper implements these approved rules directly: disable ArcMenu's own theme override, set the existing active Rounded Window Corners extension to 12 px corners and zero shadow opacity/border width, select Adwaita icons and deploy generated theme files. Skip unavailable extensions. Preserve accent color, wallpaper, fonts, reduced motion, sounds and Do Not Disturb.
+`install.sh` installs the core: it copies `gtk/` to `~/.local/share/themes/Oxocarbon`, prepends a managed import to `~/.config/gtk-4.0/gtk.css`, sets the GTK 3 theme and dark preference through `gsettings` when available and creates `~/.config/gtk-3.0/settings.ini` only when absent. Uninstall removes only what it created and preserves later user edits.
 
-Keep the existing `apply-preferences` / `restore-preferences` commands and local `~/.local/share/oxocarbon/preferences.json` backup state compatible with installed systems. This runtime state is not a source preferences document. Restore only unchanged managed values/files; preserve subsequent user edits.
+GNOME extension settings (ArcMenu theme override, Rounded Window Corners at 12 px with zero shadow opacity and border width) are documented commands in `gnome/README.md`, not an automatic helper. Never install extensions automatically. Preserve accent color, wallpaper, fonts, reduced motion, sounds and Do Not Disturb.
 
-Public branding is Quiet Theme. Internal `Oxocarbon` identifiers and `oxocarbon` installation paths remain compatible with existing installations. Do not rename them globally.
+On Hyprland, libadwaita reads the dark preference and accent through the settings portal: `xdg-desktop-portal-gtk` must run next to `xdg-desktop-portal-hyprland`. Match `decoration:rounding` to the 12 px window radius.
+
+Public branding is Quiet Theme. Internal `Oxocarbon` identifiers and installation paths remain compatible with existing installations. Do not rename them globally.
 
 Illustrations are labeled diagrams or real GTK sample captures. They do not prove that all applications implement every illustrated behavior.
 
@@ -201,24 +205,19 @@ Illustrations are labeled diagrams or real GTK sample captures. They do not prov
 - [agents.md](agents.md): agent instructions.
 - [guidelines.md](guidelines.md): authoritative English design rules, text only.
 - [guidelines.html](guidelines.html): Portuguese illustrated reader edition.
-- [src/](../src/): editable Shell, GTK and Steam styles.
-- [assets/](../assets/): illustration sources and GTK captures.
+- [gtk/](../gtk/): the core theme; [gnome/](../gnome/), [nix/](../nix/), [steam/](../steam/) and [flatpak/](../flatpak/): optional modules.
+- [assets/](../assets/): GTK capture used by the README.
 
-Keep decisions synchronized between the English Markdown and Portuguese HTML. Edit Portuguese prose directly in the HTML; do not replace it with an automatic English rendering. Keep `docs/` limited to these three files and distribute no PDFs.
+Keep decisions synchronized between the English Markdown and Portuguese HTML. Edit Portuguese prose directly in the HTML; do not replace it with an automatic English rendering. Keep `docs/` limited to these three files and distribute no PDFs. The illustrations embedded in the HTML are frozen; their generators were removed in 0.2.0.
 
 Run from the repository root:
 
 ```bash
-python3 scripts/build.py
-python3 scripts/validate.py
-# Optional image updates:
-python3 scripts/render-guide-figures.py
-python3 scripts/preview-menu.py
-python3 scripts/preview.py --output assets/approved-gtk4.png
-python3 scripts/render-guide.py
+sh -n install.sh
+sh install.sh && sh install.sh uninstall   # use a temporary HOME when testing
+python3 gnome/build.py                   # GNOME module only
+nix flake check                          # Nix module only
 ```
-
-The last command refreshes the eight embedded illustrations in the existing Portuguese HTML without changing its prose. Diagram generation needs optional Playwright/Chromium; GTK captures need a working graphical session. Keep image captions explicit about diagrams versus real captures.
 
 ## 10. Delivery review
 
@@ -227,6 +226,6 @@ The last command refreshes the eight embedded illustrations in the existing Port
 - Keep solid, flat styling without decorative separators.
 - Verify focus, text, selection, disabled states and actions.
 - Check Portuguese strings, enlarged text, keyboard use, high contrast and reduced motion.
-- Verify GTK 3, GTK 4 and Flatpak separately.
+- Verify GTK 3, GTK 4 and Flatpak separately, on Hyprland and, when the GNOME module changes, on GNOME.
 - Identify prototypes, implemented behavior and application-dependent limits accurately.
 - Verify installation and rollback preserve earlier preferences and later user edits.
