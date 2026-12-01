@@ -1,6 +1,6 @@
 # Quiet Theme — Design Guidelines
 
-**Guide version:** 1.4 · **Updated:** December 1, 2026 · **Status:** approved direction
+**Guide version:** 1.5 · **Updated:** December 1, 2026 · **Status:** approved direction
 
 Quiet Theme creates a dark, simple and readable desktop. Content comes first; surfaces and interaction states provide structure. This document is the authoritative record of design decisions.
 
@@ -64,13 +64,64 @@ button.suggested-action {
 }
 ```
 
-Never hardcode blue or cyan to simulate the user's accent. The terminal ANSI blue `#33B1FF` is independent of GNOME preferences. Native lighter text or focus colors are functional derivatives, not extra decorative accents. See the [libadwaita CSS variables reference](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html).
+Never hardcode blue or cyan to simulate the user's accent. Terminal ANSI colors (section 2.5) are independent of GNOME preferences. Native lighter text or focus colors are functional derivatives, not extra decorative accents. See the [libadwaita CSS variables reference](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html).
 
 ### 2.4 Semantic colors and content
 
 Keep errors red and warnings yellow where the application uses those meanings. Do not turn every state blue or gray. Covers, photos, banners, logos and application icons are content; a purple Bazaar banner does not indicate a theme failure.
 
-Terminal palettes are independent of desktop accent colors and CSS. The approved Kitty palette is **Prisma noturno**.
+Terminal and other non-GTK palettes are independent of desktop accent colors and CSS; use section 2.5.
+
+### 2.5 Prisma noturno palette for non-GTK apps
+
+**Prisma noturno** is the approved palette for apps that need colors of their own outside GTK, such as the terminal or compositor borders. It is a reference, not part of the theme: GTK 3, GTK 4, Steam and GNOME Shell keep the system accent and never use these colors. The repository ships no per-app files for it; configure each app in the user's own dotfiles from this table.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `prisma-violet` | `#AB65FF` | Primary accent: cursor, active tab, active border, first mark. |
+| `prisma-violet-text` | `#CB9BFF` | Violet as text or thin icons on `canvas`, `surface` or `surface-raised`. |
+| `prisma-turquoise` | `#00E0B8` | Secondary accent: selection and links. |
+| `prisma-pink` | `#FF4FA3` | Tertiary accent: third mark or rare highlights. |
+| `prisma-fg` | `#F4F4F4` | Terminal foreground. |
+| `prisma-on-accent` | `#161616` | Text on any Prisma fill. White on violet is 3.48:1; never use it. |
+
+Backgrounds and neutral layers reuse section 2.1: `canvas` `#161616`, `surface` `#262626`, `surface-raised` `#393939`.
+
+Contrast on `canvas`: violet 5.20:1, violet-text 8.33:1, turquoise 10.65:1, pink 5.95:1. Use `prisma-violet-text`, not `prisma-violet`, for text on `surface-raised` (violet is only 3.32:1 there).
+
+#### Kitty
+
+| Option | Value |
+| --- | --- |
+| `foreground` / `background` | `#F4F4F4` / `#161616` |
+| `cursor` / `cursor_text_color` | `#AB65FF` / `#161616` |
+| `selection_foreground` / `selection_background` | `#161616` / `#00E0B8` |
+| `url_color` | `#00E0B8` |
+| `active_border_color` / `inactive_border_color` | `#AB65FF` / `#393939` |
+| `bell_border_color` / `visual_bell_color` | `#FFC247` / `#514124` |
+| `active_tab_foreground` / `active_tab_background` | `#161616` / `#AB65FF` |
+| `inactive_tab_foreground` / `inactive_tab_background` | `#B8BDC2` / `#262626` |
+| `tab_bar_background` / `tab_bar_margin_color` | `#161616` / `#161616` |
+| `mark1_foreground` / `mark1_background` | `#161616` / `#AB65FF` |
+| `mark2_foreground` / `mark2_background` | `#161616` / `#00E0B8` |
+| `mark3_foreground` / `mark3_background` | `#161616` / `#FF4FA3` |
+
+| ANSI | Normal (`color0`–`color7`) | Bright (`color8`–`color15`) |
+| --- | --- | --- |
+| Black | `#707070` | `#9C9C9C` |
+| Red | `#FF5F88` | `#FF8AA9` |
+| Green | `#00D9A8` | `#73EFCB` |
+| Yellow | `#F7C867` | `#FFE29B` |
+| Blue | `#8E8BFF` | `#B5B1FF` |
+| Magenta | `#AB65FF` | `#CB9BFF` |
+| Cyan | `#35DAE6` | `#86EEF1` |
+| White | `#D7DCE0` | `#F4F4F4` |
+
+Colors 16–255 keep Kitty's default table.
+
+#### Hyprland
+
+Active border `#AB65FF`, inactive border `#393939`, `decoration:rounding = 12` to match GTK windows. A violet-to-turquoise gradient (`rgb(ab65ff) rgb(00e0b8) 45deg`) is an approved option for the active border.
 
 ## 3. Geometry and spacing
 

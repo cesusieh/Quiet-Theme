@@ -55,7 +55,7 @@ Para desfazer, apague essa linha de `~/.config/gtk-3.0/gtk.css` e as três entra
 
 ## Design
 
-O fundo compartilhado usa `#161616`; cabeçalhos e menus usam `#262626`; cartões e seleções neutras usam `#393939`. A maioria dos cantos tem raio de 12 px. Os controles acompanham a cor de destaque do sistema; cores semânticas e imagens dos aplicativos preservam seu significado. Detalhes nas [diretrizes em inglês](docs/guidelines.md). Instruções para agentes: [docs/agents.md](docs/agents.md).
+O fundo compartilhado usa `#161616`; cabeçalhos e menus usam `#262626`; cartões e seleções neutras usam `#393939`. A maioria dos cantos tem raio de 12 px. Os controles acompanham a cor de destaque do sistema; cores semânticas e imagens dos aplicativos preservam seu significado. Para apps fora do GTK, como o Kitty, as diretrizes definem a paleta **Prisma noturno** (seção 2.5); ela não é aplicada ao tema. Detalhes nas [diretrizes em inglês](docs/guidelines.md). Instruções para agentes: [docs/agents.md](docs/agents.md).
 
 O nome público é **Quiet Theme**; o identificador interno `Oxocarbon` continua por compatibilidade com instalações anteriores.
 
