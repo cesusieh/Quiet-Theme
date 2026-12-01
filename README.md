@@ -12,6 +12,7 @@ Superfícies escuras e sólidas, espaçamento confortável e visual plano para G
 | [`gnome/`](gnome/README.md) | Tema do GNOME Shell 50.x. | Não |
 | [`nix/`](nix/README.md) | Pacote e módulo do Home Manager (alternativa ao `install.sh`). | Não |
 | [`steam/`](steam/README.md) | CSS para a Steam via AdwSteamGtk. | Não |
+| [`kitty/`](kitty/README.md) | Paleta Prisma noturno para o terminal Kitty. | Não |
 
 Também há `docs/` (diretrizes de design) e `licenses/`.
 
