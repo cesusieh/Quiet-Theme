@@ -1,5 +1,9 @@
 :root {
   --oxocarbon-steam-profile: 1;
+  --adw-system-accent: #ab65ff;
+  --adw-accent-bg: #ab65ff;
+  --adw-accent-fg: #161616;
+  --adw-accent: #cb9bff;
   --adw-window-bg: #161616;
   --adw-window-fg: #ffffff;
   --adw-view-bg: #161616;

@@ -9,6 +9,8 @@
 @define-color theme_unfocused_text_color #dde1e6;
 @define-color insensitive_fg_color #6f6f6f;
 @define-color borders #393939;
+@define-color theme_selected_bg_color #ab65ff;
+@define-color theme_selected_fg_color #161616;
 window, .background { background-color: #161616; color: #ffffff; }
 headerbar, .titlebar { background-image: none; background-color: #262626; color: #ffffff; }
 headerbar:backdrop, .titlebar:backdrop { background-color: #161616; color: #dde1e6; }
@@ -34,3 +36,33 @@ popover, popover.background { border: none; border-radius: 12px; }
 button, entry, .navigation-sidebar row { transition-duration: 220ms; }
 entry { border-radius: 12px; }
 progressbar trough, progressbar progress { min-height: 4px; border-radius: 4px; }
+button.suggested-action, button.suggested-action:backdrop {
+  background-image: none;
+  background-color: #ab65ff;
+  border-color: #ab65ff;
+  color: #161616;
+}
+button.suggested-action:hover {
+  background-color: #cb9bff;
+  border-color: #cb9bff;
+}
+switch:checked {
+  background-image: none;
+  background-color: #ab65ff;
+  border-color: #ab65ff;
+}
+check:checked, check:indeterminate, radio:checked, radio:indeterminate {
+  background-image: none;
+  background-color: #ab65ff;
+  border-color: #ab65ff;
+  color: #161616;
+}
+progressbar progress, scale highlight, levelbar block.filled {
+  background-image: none;
+  background-color: #ab65ff;
+  border-color: #ab65ff;
+}
+entry selection, label selection {
+  background-color: #ab65ff;
+  color: #161616;
+}
