@@ -1,8 +1,8 @@
 # Quiet Theme — Design Guidelines
 
-**Guide version:** 1.3 · **Updated:** December 1, 2026 · **Status:** approved direction
+**Guide version:** 1.4 · **Updated:** December 1, 2026 · **Status:** approved direction
 
-Quiet Theme creates a dark, simple and readable desktop. Content comes first; surfaces and interaction states provide structure. This document is the authoritative record of design decisions. The Portuguese illustrated edition is [guidelines.html](guidelines.html).
+Quiet Theme creates a dark, simple and readable desktop. Content comes first; surfaces and interaction states provide structure. This document is the authoritative record of design decisions.
 
 ## 1. Visual direction
 
@@ -17,7 +17,7 @@ For agents:
 - Change only the requested property. Radius changes do not imply changes to padding, icons, font sizes or timing.
 - Preserve actions, keyboard focus, contrast and unrelated user settings.
 - Check sources, generated files and the installed theme when relevant.
-- Distinguish working implementation, illustrative diagrams and application-dependent behavior.
+- Distinguish working implementation from application-dependent behavior.
 
 ## 2. Color and surfaces
 
@@ -186,7 +186,7 @@ These approximate ratios do not validate overlays, images, transparency or deriv
 | `gtk/` (core) | GTK 3 overlay on Adwaita dark and GTK 4/libadwaita surface tokens. Works on any desktop; applications may override styles. |
 | `gnome/` | Shell menu, notification and OSD CSS generated from the installed GNOME Shell 50.x; native panel base preserved. |
 | `nix/` | Package and Home Manager module for the core; alternative to `install.sh`. |
-| `flatpak/` | Read-only access to installed CSS/theme; restart applications; runtimes and app styles can differ. |
+| Flatpak (README section) | Read-only access to installed CSS/theme; restart applications; runtimes and app styles can differ. |
 | `steam/` | AdwSteamGtk custom CSS. |
 | Icons | Select existing Adwaita; no custom folder pack. |
 
@@ -198,17 +198,13 @@ On Hyprland, libadwaita reads the dark preference and accent through the setting
 
 Public branding is Quiet Theme. Internal `Oxocarbon` identifiers and installation paths remain compatible with existing installations. Do not rename them globally.
 
-Illustrations are labeled diagrams or real GTK sample captures. They do not prove that all applications implement every illustrated behavior.
-
 ## 9. Project documents and maintenance
 
 - [agents.md](agents.md): agent instructions.
 - [guidelines.md](guidelines.md): authoritative English design rules, text only.
-- [guidelines.html](guidelines.html): Portuguese illustrated reader edition.
-- [gtk/](../gtk/): the core theme; [gnome/](../gnome/), [nix/](../nix/), [steam/](../steam/) and [flatpak/](../flatpak/): optional modules.
-- [assets/](../assets/): GTK capture used by the README.
+- [gtk/](../gtk/): the core theme; [gnome/](../gnome/), [nix/](../nix/) and [steam/](../steam/): optional modules.
 
-Keep decisions synchronized between the English Markdown and Portuguese HTML. Edit Portuguese prose directly in the HTML; do not replace it with an automatic English rendering. Keep `docs/` limited to these three files and distribute no PDFs. The illustrations embedded in the HTML are frozen; their generators were removed in 0.2.0.
+Keep `docs/` limited to these two files. Do not add images, generated documentation or PDFs, and do not write comments in code.
 
 Run from the repository root:
 
