@@ -22,7 +22,7 @@ inputs.quiet-theme = {
 }
 ```
 
-O módulo seleciona `Oxocarbon` para o GTK 3, põe o import do GTK 4 antes das regras do usuário em `gtk.gtk4.extraCss` e pede a aparência escura pelo dconf. `gtk.gtk3.enable = false` e `gtk.gtk4.enable = false` são respeitados.
+O módulo seleciona `Quiet` para o GTK 3, põe o import do GTK 4 antes das regras do usuário em `gtk.gtk4.extraCss` e pede a aparência escura pelo dconf. `gtk.gtk3.enable = false` e `gtk.gtk4.enable = false` são respeitados.
 
 No Hyprland, a preferência escura do dconf só chega ao libadwaita se o sistema tiver o dconf ativo (`programs.dconf.enable = true` no NixOS) e o `xdg-desktop-portal-gtk` instalado ao lado do portal do Hyprland.
 

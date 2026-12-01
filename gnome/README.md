@@ -3,7 +3,7 @@
 Opcional. Aplica as superfícies Quiet no GNOME Shell 50.x (menus, configurações rápidas, notificações, OSD e ArcMenu). Fora do GNOME, ignore esta pasta.
 
 - `shell.css`: ajustes editáveis do Shell.
-- `build.py`: gera o CSS final a partir do tema do Shell instalado e o grava em `~/.local/share/themes/Oxocarbon/gnome-shell/`.
+- `build.py`: gera o CSS final a partir do tema do Shell instalado e o grava em `~/.local/share/themes/Quiet/gnome-shell/`.
 
 O CSS gerado depende da versão exata do Shell instalado, por isso não fica no repositório. Gere de novo depois de atualizar o GNOME.
 
@@ -14,7 +14,7 @@ Requer GNOME Shell 50.x, Python 3 com PyGObject e a extensão **User Themes** at
 ```bash
 sh install.sh                 # núcleo GTK (obrigatório)
 python3 gnome/build.py       # CSS do Shell
-gsettings set org.gnome.shell.extensions.user-theme name 'Oxocarbon'
+gsettings set org.gnome.shell.extensions.user-theme name 'Quiet'
 ```
 
 Se o Shell não atualizar, encerre a sessão e entre de novo. Reinstalar o núcleo recria a pasta do tema; rode `gnome/build.py` outra vez depois disso.

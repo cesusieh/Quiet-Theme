@@ -41,7 +41,7 @@ def main():
     parser.add_argument(
         "--output",
         type=Path,
-        default=DATA / "themes/Oxocarbon/gnome-shell/gnome-shell.css",
+        default=DATA / "themes/Quiet/gnome-shell/gnome-shell.css",
     )
     args = parser.parse_args()
 
