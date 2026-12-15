@@ -11,6 +11,7 @@ Superfícies escuras e sólidas, espaçamento confortável e visual plano para G
 | [`gtk/`](gtk/) | Núcleo: o próprio tema (`index.theme`, `gtk-3.0/`, `gtk-4.0/`). | Sim |
 | [`gnome/`](gnome/README.md) | Tema do GNOME Shell 50.x. | Não |
 | [`nix/`](nix/README.md) | Pacote e módulo do Home Manager (alternativa ao `install.sh`). | Não |
+| [`noctalia/`](noctalia/README.md) | Paleta para o Noctalia. | Não |
 | [`steam/`](steam/README.md) | CSS para a Steam via AdwSteamGtk. | Não |
 
 Também há `docs/` (diretrizes de design) e `licenses/`.
