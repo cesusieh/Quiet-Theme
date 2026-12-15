@@ -1,6 +1,6 @@
 # Quiet Theme — Design Guidelines
 
-**Guide version:** 1.7 · **Updated:** December 1, 2026 · **Status:** approved direction
+**Guide version:** 1.8 · **Updated:** December 15, 2026 · **Status:** approved direction
 
 Quiet Theme creates a dark, simple and readable desktop. Content comes first; surfaces and interaction states provide structure. This document is the authoritative record of design decisions.
 
@@ -74,7 +74,7 @@ Terminal and other non-GTK palettes are independent of desktop accent colors and
 
 ### 2.5 Frio luminoso palette for non-GTK apps
 
-**Frio luminoso** is the approved palette for apps that need colors of their own outside GTK, such as the terminal, the shell prompt, file listings or compositor borders. It is a reference, not part of the theme: GTK 3, GTK 4, Steam and GNOME Shell keep the system accent and never use these colors. The repository ships no per-app files for it; configure each app in the user's own dotfiles from this table.
+**Frio luminoso** is the approved palette for apps that need colors of their own outside GTK, such as the terminal, the shell prompt, file listings or compositor borders. It is a reference, not part of the theme: GTK 3, GTK 4, Steam and GNOME Shell keep the system accent and never use these colors. Except for the Noctalia module (`noctalia/`), the repository ships no per-app files for it; configure each app in the user's own dotfiles from this table.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -142,6 +142,10 @@ hl.config({
 ```
 
 A purple-to-blue gradient is an approved option for the active border: `active_border = { colors = {"rgba(b084ffff)", "rgba(27b4ffff)"}, angle = 45 }`.
+
+#### Noctalia
+
+The `noctalia/` module keeps the shell neutral: `primary` `#DDE1E6`, `secondary` `#B8BDC2`, with surfaces from section 2.1 and the ANSI colors above. `frio-purple` is the `tertiary` role, reserved for small marks such as the focused workspace. Do not use it as the fill of buttons, switches or tabs.
 
 ## 3. Geometry and spacing
 
@@ -258,6 +262,7 @@ These approximate ratios do not validate overlays, images, transparency or deriv
 | `gnome/` | Shell menu, notification and OSD CSS generated from the installed GNOME Shell 50.x; native panel base preserved. |
 | `nix/` | Package and Home Manager module for the core; alternative to `install.sh`. |
 | Flatpak (README section) | Read-only access to installed CSS/theme; restart applications; runtimes and app styles can differ. |
+| `noctalia/` | Noctalia 5.x palette and focused-workspace color; copied manually. |
 | `steam/` | AdwSteamGtk custom CSS. |
 | Icons | Select existing Adwaita; no custom folder pack. |
 
@@ -273,7 +278,7 @@ Public branding and the theme identifier are both Quiet. `Oxocarbon`, the identi
 
 - [agents.md](agents.md): agent instructions.
 - [guidelines.md](guidelines.md): authoritative English design rules, text only.
-- [gtk/](../gtk/): the core theme; [gnome/](../gnome/), [nix/](../nix/) and [steam/](../steam/): optional modules.
+- [gtk/](../gtk/): the core theme; [gnome/](../gnome/), [nix/](../nix/), [noctalia/](../noctalia/) and [steam/](../steam/): optional modules.
 
 Keep `docs/` limited to these two files. Do not add images, generated documentation or PDFs, and do not write comments in code.
 
